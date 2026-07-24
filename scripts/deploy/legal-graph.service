@@ -1,0 +1,17 @@
+[Unit]
+Description=Legal Graph Chat - Backend API
+After=network.target
+
+[Service]
+Type=simple
+User=anhcuong
+WorkingDirectory=/home/anhcuong/legal-graph
+ExecStart=/bin/bash -c "source /home/anhcuong/legal-graph/legal-graph/bin/activate && uvicorn app.api:app --host 0.0.0.0 --port 8032"
+Restart=always
+RestartSec=10
+StandardOutput=append:/home/anhcuong/legal-graph/logs/backend.log
+StandardError=append:/home/anhcuong/legal-graph/logs/backend.log
+Environment=PATH=/home/anhcuong/legal-graph/legal-graph/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target

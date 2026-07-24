@@ -1,0 +1,85 @@
+flowchart TB
+    %% ===== Styling =====
+    classDef inputNode fill:#4FC3F7,stroke:#0277BD,color:#fff,stroke-width:2px,font-weight:bold
+    classDef plannerNode fill:#FF8A65,stroke:#D84315,color:#fff,stroke-width:2px,font-weight:bold
+    classDef loopNode fill:#81C784,stroke:#2E7D32,color:#fff,stroke-width:2px,font-weight:bold
+    classDef retrieveNode fill:#64B5F6,stroke:#1565C0,color:#fff,stroke-width:2px,font-weight:bold
+    classDef evalNode fill:#FFD54F,stroke:#F57F17,color:#000,stroke-width:2px,font-weight:bold
+    classDef storageNode fill:#B0BEC5,stroke:#37474F,color:#000,stroke-width:2px,font-weight:bold
+    classDef genNode fill:#F06292,stroke:#AD1457,color:#fff,stroke-width:2px,font-weight:bold
+    classDef reflectNode fill:#CE93D8,stroke:#6A1B9A,color:#fff,stroke-width:2px,font-weight:bold
+    classDef outputNode fill:#4DB6AC,stroke:#00695C,color:#fff,stroke-width:2px,font-weight:bold
+    classDef dataNode fill:#EEEEEE,stroke:#616161,color:#333,stroke-width:1px
+
+    %% ===== Nodes =====
+    USER["👤 User Question"]:::inputNode
+
+    subgraph PLAN_BLOCK["Step 1: Query Analysis Planning"]
+        PLANNER["QueryPlanner<br/><i>API LLM</i>"]:::plannerNode
+        PLAN_OUT(["QueryPlan<br/>• intent<br/>• keywords<br/>• strategy"]):::dataNode
+    end
+
+    subgraph LOOP_BLOCK["Step 2: Reasoning Loop - max 2 iterations"]
+        direction TB
+        LOOP["ReasoningLoop"]:::loopNode
+
+        subgraph RETRIEVE_BLOCK["Retrieve"]
+            RETRIEVER["ContextRetriever<br/><i>LLM Entity Selection</i>"]:::retrieveNode
+        end
+
+        subgraph EVAL_BLOCK["Evaluate"]
+            EVALUATOR["ContextEvaluator<br/><i>API LLM</i>"]:::evalNode
+        end
+
+        subgraph STORAGE_BLOCK["Data Sources"]
+            NEO4J[("Neo4j<br/>Knowledge Graph")]:::storageNode
+            GEMINI_EMB["API LLM<br/>Entity Selection"]:::storageNode
+        end
+
+        CTX(["AccumulatedContext<br/>• entities<br/>• relationships<br/>• articles"]):::dataNode
+        DECISION{{"confidence ≥ 0.7?"}}:::evalNode
+        REFINE["Refine Keywords<br/><i>API LLM</i>"]:::loopNode
+    end
+
+    subgraph GEN_BLOCK["Step 3: Response Generation"]
+        GENERATOR["CitationResponseGenerator<br/><i>API LLM + Native Thinking</i>"]:::genNode
+        DRAFT(["DraftResponse<br/>• answer_text<br/>• citations [1],[2]...<br/>• thinking"]):::dataNode
+    end
+
+    subgraph REFLECT_BLOCK["Step 4: Self-Reflection"]
+        REFLECTOR["SelfReflector<br/><i>API LLM</i>"]:::reflectNode
+        VERIFY(["VerificationResult<br/>• hallucination check<br/>• citation accuracy<br/>• completeness"]):::dataNode
+    end
+
+    RESULT["📤 AgenticQueryResult<br/>• answer<br/>• citations<br/>• confidence<br/>• reasoning trace"]:::outputNode
+
+    %% ===== Connections =====
+    USER -->|"question"| PLANNER
+    PLANNER --> PLAN_OUT
+    PLAN_OUT -->|"keywords + strategy"| LOOP
+
+    LOOP --> RETRIEVER
+    RETRIEVER <-->|"query entities"| NEO4J
+    RETRIEVER <-->|"select entities"| GEMINI_EMB
+    RETRIEVER --> CTX
+
+    CTX --> EVALUATOR
+    EVALUATOR --> DECISION
+
+    DECISION -->|"✅ Sufficient"| GENERATOR
+    DECISION -->|"❌ Insufficient"| REFINE
+    REFINE -->|"new keywords"| RETRIEVER
+
+    GENERATOR --> DRAFT
+    DRAFT --> REFLECTOR
+    REFLECTOR --> VERIFY
+    VERIFY --> RESULT
+
+    %% ===== Subgraph Styling =====
+    style PLAN_BLOCK fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#E65100
+    style LOOP_BLOCK fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#2E7D32
+    style RETRIEVE_BLOCK fill:#E3F2FD,stroke:#1565C0,stroke-width:1px,color:#1565C0
+    style EVAL_BLOCK fill:#FFFDE7,stroke:#F57F17,stroke-width:1px,color:#F57F17
+    style STORAGE_BLOCK fill:#ECEFF1,stroke:#455A64,stroke-width:1px,color:#455A64
+    style GEN_BLOCK fill:#FCE4EC,stroke:#C2185B,stroke-width:2px,color:#C2185B
+    style REFLECT_BLOCK fill:#F3E5F5,stroke:#7B1FA2,stroke-width:2px,color:#7B1FA2

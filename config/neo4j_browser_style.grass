@@ -1,0 +1,413 @@
+/* =================================
+   Neo4j Browser Graph Style Sheet
+   Legal Knowledge Graph - Styling
+   ================================= */
+
+/* === Base node style === */
+node {
+  diameter: 50px;
+  color: #68BDF6;
+  border-color: #5CA8DB;
+  border-width: 2px;
+  text-color-internal: #FFFFFF;
+  font-size: 10px;
+  caption: '{name}';
+}
+
+node.Entity_legal_vn {
+  diameter: 40px;
+  color: #68BDF6;
+  border-color: #5CA8DB;
+  caption: '{name}';
+}
+
+/* === Structural Nodes (Document Hierarchy) === */
+node.VAN_BAN_GOC {
+  color: #FF6B6B;
+  border-color: #CC5555;
+  diameter: 80px;
+  font-size: 12px;
+  caption: '{name}';
+}
+
+node.VAN_BAN_QUY_PHAM {
+  color: #FF8C42;
+  border-color: #CC7035;
+  diameter: 60px;
+  caption: '{name}';
+}
+
+node.CHUONG {
+  color: #FFD93D;
+  border-color: #CCB031;
+  text-color-internal: #333333;
+  diameter: 55px;
+  caption: '{name}';
+}
+
+node.DIEU_KHOAN {
+  color: #6BCB77;
+  border-color: #55A35F;
+  diameter: 50px;
+  caption: '{name}';
+}
+
+/* === Entity Types (by category) === */
+
+/* People & Organizations - Blue shades */
+node.CA_NHAN {
+  color: #4ECDC4;
+  border-color: #3EA8A0;
+  caption: '{name}';
+}
+
+node.TO_CHUC {
+  color: #45B7D1;
+  border-color: #3792A8;
+  caption: '{name}';
+}
+
+node.CO_QUAN_NHA_NUOC {
+  color: #2C73D2;
+  border-color: #235CA8;
+  diameter: 60px;
+  caption: '{name}';
+}
+
+node.HO_GIA_DINH {
+  color: #96CEB4;
+  border-color: #78A590;
+  caption: '{name}';
+}
+
+/* Legal Concepts - Red/Orange shades */
+node.HANH_VI_HOP_PHAP {
+  color: #26DE81;
+  border-color: #1EB268;
+  caption: '{name}';
+}
+
+node.HANH_VI_VI_PHAM {
+  color: #FC5C65;
+  border-color: #CA4A52;
+  caption: '{name}';
+}
+
+node.HINH_PHAT {
+  color: #EB3B5A;
+  border-color: #BC2F48;
+  caption: '{name}';
+}
+
+node.BIEN_PHAP_XU_LY {
+  color: #FA8231;
+  border-color: #C86828;
+  caption: '{name}';
+}
+
+/* Documents & Standards - Purple/Violet shades */
+node.GIAY_TO_PHAP_LY {
+  color: #A55EEA;
+  border-color: #844BBB;
+  caption: '{name}';
+}
+
+node.DIEU_KIEN {
+  color: #778BEB;
+  border-color: #5F6FBC;
+  caption: '{name}';
+}
+
+node.TIEU_CHUAN {
+  color: #CF6A87;
+  border-color: #A6556C;
+  caption: '{name}';
+}
+
+/* Rights & Obligations - Green shades */
+node.QUYEN {
+  color: #20BF6B;
+  border-color: #1A9956;
+  caption: '{name}';
+}
+
+node.NGHIA_VU {
+  color: #0FB9B1;
+  border-color: #0C948E;
+  caption: '{name}';
+}
+
+/* Domain & Context - Yellow/Brown shades */
+node.LINH_VUC {
+  color: #F7B731;
+  border-color: #C69228;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.DIA_DIEM {
+  color: #FD9644;
+  border-color: #CA7836;
+  caption: '{name}';
+}
+
+node.TAI_SAN {
+  color: #FED330;
+  border-color: #CBa927;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+/* Time - Teal shades */
+node.THOI_HAN {
+  color: #2BCBBA;
+  border-color: #22A295;
+  caption: '{name}';
+}
+
+node.THOI_DIEM {
+  color: #45AAF2;
+  border-color: #3788C2;
+  caption: '{name}';
+}
+
+/* Events & Policy */
+node.SU_KIEN {
+  color: #D1D8E0;
+  border-color: #A7ACB3;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.CHINH_SACH {
+  color: #FC427B;
+  border-color: #CA3562;
+  caption: '{name}';
+}
+
+/* === Gemini-Discovered Domain Types === */
+
+/* Government & Procedures */
+node.CHUC_VU {
+  color: #3D5A80;
+  border-color: #2E4460;
+  caption: '{name}';
+}
+
+node.THU_TUC {
+  color: #5E60CE;
+  border-color: #4B4DA5;
+  caption: '{name}';
+}
+
+node.NGUYEN_TAC {
+  color: #7209B7;
+  border-color: #5B0792;
+  caption: '{name}';
+}
+
+node.QUY_DINH {
+  color: #B5179E;
+  border-color: #8E1280;
+  caption: '{name}';
+}
+
+node.MUC_TIEU {
+  color: #F72585;
+  border-color: #C61E6A;
+  caption: '{name}';
+}
+
+node.KET_QUA {
+  color: #E07A5F;
+  border-color: #B36250;
+  caption: '{name}';
+}
+
+node.DU_AN {
+  color: #81B29A;
+  border-color: #678E7B;
+  caption: '{name}';
+}
+
+node.DON_VI {
+  color: #3D405B;
+  border-color: #2E3044;
+  caption: '{name}';
+}
+
+/* Information Types */
+node.THONG_TIN {
+  color: #219EBC;
+  border-color: #1A7E96;
+  caption: '{name}';
+}
+
+node.THONG_TIN_LIEN_HE {
+  color: #23B5D3;
+  border-color: #1C91A9;
+  caption: '{name}';
+}
+
+node.THONG_TIN_LIEN_LAC {
+  color: #28C7FA;
+  border-color: #209FC8;
+  caption: '{name}';
+}
+
+node.THONG_TIN_DINH_DANH {
+  color: #0077B6;
+  border-color: #005F92;
+  caption: '{name}';
+}
+
+/* Medical & Health */
+node.BENH_LY {
+  color: #E63946;
+  border-color: #B82E38;
+  caption: '{name}';
+}
+
+node.BO_PHAN_CO_THE {
+  color: #F4845F;
+  border-color: #C36A4C;
+  caption: '{name}';
+}
+
+node.CHAT_DOC_HAI {
+  color: #BF0603;
+  border-color: #990502;
+  caption: '{name}';
+}
+
+node.TAI_BIEN {
+  color: #8D0801;
+  border-color: #710601;
+  caption: '{name}';
+}
+
+/* Culture & Religion */
+node.TIN_NGUONG {
+  color: #FFB5A7;
+  border-color: #CC9086;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.TON_GIAO {
+  color: #FCD5CE;
+  border-color: #CAAB A5;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.NGON_NGU {
+  color: #F8EDEB;
+  border-color: #C6BEBC;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+/* Education & Knowledge */
+node.KHOA_HOC {
+  color: #606C38;
+  border-color: #4D5630;
+  caption: '{name}';
+}
+
+node.HOC_PHAN {
+  color: #283618;
+  border-color: #202B13;
+  caption: '{name}';
+}
+
+node.KIEN_THUC {
+  color: #DDA15E;
+  border-color: #B18150;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.TRINH_DO {
+  color: #BC6C25;
+  border-color: #96561E;
+  caption: '{name}';
+}
+
+node.PHUONG_PHAP {
+  color: #9B2226;
+  border-color: #7C1B1E;
+  caption: '{name}';
+}
+
+node.CACH_THUC_THUC_HIEN {
+  color: #AE2012;
+  border-color: #8B1A0E;
+  caption: '{name}';
+}
+
+node.HINH_THUC_DANH_GIA {
+  color: #BB3E03;
+  border-color: #963202;
+  caption: '{name}';
+}
+
+/* Units & Measurement */
+node.DON_VI_DO_LUONG {
+  color: #CA6702;
+  border-color: #A25202;
+  caption: '{name}';
+}
+
+node.DON_VI_TINH {
+  color: #EE9B00;
+  border-color: #BE7C00;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.SO_LUONG {
+  color: #E9D8A6;
+  border-color: #BAAD85;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.MA_SO {
+  color: #94D2BD;
+  border-color: #76A897;
+  text-color-internal: #333333;
+  caption: '{name}';
+}
+
+node.CHUONG_TRINH {
+  color: #005F73;
+  border-color: #004C5C;
+  caption: '{name}';
+}
+
+/* === Relationship styles === */
+relationship {
+  color: #A5ABB6;
+  shaft-width: 1px;
+  font-size: 8px;
+  padding: 3px;
+  text-color-external: #000000;
+  text-color-internal: #FFFFFF;
+  caption: '{type}';
+}
+
+relationship.EXTRACTED_FROM {
+  color: #95A5A6;
+  shaft-width: 1px;
+}
+
+relationship.CO_CHUONG {
+  color: #FFD93D;
+  shaft-width: 2px;
+}
+
+relationship.CO_DIEU {
+  color: #6BCB77;
+  shaft-width: 2px;
+}

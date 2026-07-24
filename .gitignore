@@ -1,0 +1,119 @@
+# ==============================================================================
+#  SECRETS & CREDENTIALS — never commit
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.env
+config/application_default_credentials.json
+config/Neo4j-*.txt
+**/application_default_credentials.json
+**/*credentials*.json
+**/service-account*.json
+*.pem
+*.key
+*.p12
+secrets.*
+.secrets/
+
+# ==============================================================================
+#  Python
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints
+
+# ==============================================================================
+#  Virtual environments (incl. the committed Linux venv `legal-graph/`)
+# ==============================================================================
+venv/
+.venv/
+.venv
+ENV/
+env/
+legal-graph/
+
+# ==============================================================================
+#  Node / frontend
+# ==============================================================================
+node_modules/
+frontend/node_modules/
+frontend/node_modules_backup/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==============================================================================
+#  Large / generated data & runtime artifacts (regenerable — keep repo lean)
+#  NOTE: the full corpus lives in Chroma Cloud + Neo4j; these are local caches.
+# ==============================================================================
+data/batch_inputs/
+data/batch_outputs/
+data/uploads/
+data/pdf-cache/
+data/tavily_cache/
+data/inputs-append/
+data/inputs_backup_*/
+data/cache/
+data/metadata/
+data/*.json
+data/*.db
+outputs/
+checkpoints/
+backups/
+
+# Databases (contain user accounts / chat history — runtime state, recreated on start)
+*.db
+*.sqlite
+*.sqlite3
+app/legal_chat.db
+data/chat_history.db
+
+# Reasoning traces & logs
+logs/
+*.log
+*.pid
+outputs/traces/
+.neo4j/
+
+# ==============================================================================
+#  IDE / OS
+# ==============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ==============================================================================
+#  Keep these (explicit un-ignore for the README showcase)
+# ==============================================================================
+!.env.example
+!assets/
+!assets/screenshots/
+!assets/screenshots/*.png

@@ -1,0 +1,116 @@
+# Legal Knowledge Graph - Query System Configuration
+# ==================================================
+# Copy this file to config/settings.yaml and update values
+
+# Gemini API Configuration
+gemini:
+  # API key from Google AI Studio
+  api_key: "${GEMINI_API_KEY}"
+  # Model for generation (Gemini 3 Pro Preview with built-in thinking)
+  model: "gemini-3-pro-preview"
+  # Model for embeddings
+  embedding_model: "text-embedding-004"
+  # Temperature for generation (0.0 - 1.0)
+  temperature: 0.3
+
+# Neo4j Database Configuration
+neo4j:
+  # Connection URI
+  uri: "${NEO4J_URI}"
+  # Username
+  user: "${NEO4J_USER}"
+  # Password
+  password: "${NEO4J_PASSWORD}"
+  # Workspace name (used as node label suffix)
+  workspace: "legal_vn"
+
+# ChromaDB Cloud Configuration
+chromadb:
+  # API key from Chroma Cloud
+  api_key: "${CHROMA_API_KEY}"
+  # Tenant ID
+  tenant: "${CHROMA_TENANT}"
+  # Database name
+  database: "Dev"
+  # Host URL
+  host: "api.trychroma.com"
+  # Embedding dimension (768 for text-embedding-004)
+  embedding_dim: 768
+
+# Retrieval Configuration
+retrieval:
+  # Number of results to retrieve from vector search
+  top_k: 10
+  # Number of articles (DIEU_KHOAN) to retrieve
+  top_k_articles: 10
+  # Maximum hops for graph traversal
+  max_hops: 1
+  # Maximum context tokens for LLM
+  max_context_tokens: 8000
+
+# Agentic Query System Configuration
+agentic:
+  # Mixed model configuration for optimal speed/quality trade-off
+  # ALL MODEL SETUP IN ONE PLACE - Change here to affect entire system
+  # - gemini-3-pro-preview: Best quality, slower
+  # - gemini-3-flash-preview: Fast with reasoning
+  # - gemini-2.5-flash: Fastest, basic tasks
+  # - gemini-2.5-flash-lite: Ultra-fast, lowest cost
+  models:
+    # DEMO: main LLM steps switched to OpenAI gpt-4o-mini (cheap + fast).
+    # entity_selector stays on Gemini (it has a direct Gemini path in context_retriever
+    # and shares GEMINI_API_KEY that is still required for embeddings).
+    # Model for Query Planning + Non-legal routing (also generates response for non-legal questions)
+    planner: "gpt-5-mini"
+    # Model for Context Evaluation (fast, simple task)
+    evaluator: "gpt-5-mini"
+    # Model for Response Generation (final answer quality)
+    generator: "gpt-5-mini"
+    # Model for Self-Reflection (verification task)
+    reflector: "gpt-5-mini"
+    # Model for Entity Selection from graph (KEEP Gemini — direct genai path)
+    entity_selector: "gemini-2.5-flash-lite"
+  # Legacy single model (used if models section not present)
+  model: "gpt-4o-mini"
+  # Maximum iterations for reasoning loop (reduced from 3 for faster response)
+  max_iterations: 2
+  # Default retrieval strategy (can be overridden with --strategy flag)
+  # - entity_focused (local): 1 LLM call per iteration (faster)
+  # - relationship_focused (global): 1 LLM call per iteration
+  # - hybrid: 2 LLM calls per iteration (more comprehensive)
+  # - article_direct: Direct article lookup
+  default_strategy: "hybrid"
+  # Confidence threshold for sufficient context (reduced from 0.8 for faster response)
+  confidence_threshold: 0.7
+  # Temperature settings per component
+  temperatures:
+    planner: 0.3
+    evaluator: 0.1
+    generator: 0.3
+    reflector: 0.2
+  # Thinking configuration
+  thinking:
+    # Enable thinking display for generator
+    show_thinking: true
+    # Thinking level for Gemini 3 Flash: "minimal", "low", "medium", "high"
+    # "high" = maximum reasoning depth (default, best quality)
+    # "minimal" = fastest response, almost no thinking
+    level: "high"
+  # Streaming configuration
+  streaming:
+    # Enable streaming for response generation
+    enabled: true
+  # Trace configuration
+  trace:
+    # Save reasoning trace to file
+    save_to_file: true
+    # Output directory for traces
+    output_dir: "outputs/traces"
+    # Include full LLM outputs in trace
+    include_full_output: true
+  # Citation settings
+  citation:
+    # Maximum snippets per citation
+    max_snippet_length: 200
+    # Require article citation for factual claims
+    require_citation: true

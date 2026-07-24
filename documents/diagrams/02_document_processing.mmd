@@ -1,0 +1,68 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'fontSize': '14px'}}}%%
+flowchart TB
+    subgraph PROCESSING["XU LY VAN BAN PHAP LUAT - CHI TIET"]
+        direction TB
+        
+        subgraph INPUT["NGUON DAU VAO"]
+            PDF1[("Bo luat Lao dong")]
+            PDF2[("Bo luat Dan su")]
+            PDF3[("Bo luat Hinh su")]
+        end
+        
+        subgraph OCR_PHASE["OCR & PARSING"]
+            OCR_ENGINE["Mistral Pixtral"]
+            TEXT_EXTRACT["Extract Text"]
+            STRUCT_PARSE["Parse Structure"]
+        end
+        
+        subgraph JSON_OUT["OUTPUT JSON"]
+            JSON_META["law_metadata"]
+            JSON_CHAPTERS["chapters[]"]
+            JSON_ARTICLES["articles[]"]
+        end
+        
+        subgraph EXTRACT_PIPE["EXTRACTION PIPELINE"]
+            LOAD_JSON["Load JSON"]
+            CHECK_LEN{"Length > 4000?"}
+            CHUNK_SPLIT["Split Chunks"]
+            CACHE_CHECK{"Cache hit?"}
+            LLM_EXTRACT["Gemini 1.5 Flash"]
+            GLEANING["Gleaning Loop"]
+            REGEX_REF["Regex References"]
+            NORMALIZE["Normalize"]
+        end
+        
+        subgraph ENTITY_TYPES["ENTITY TYPES"]
+            TYPE1["CHU_THE"]
+            TYPE2["KHAI_NIEM"]
+            TYPE3["DIEU_KIEN"]
+            TYPE4["QUY_DINH"]
+        end
+        
+        PDF1 --> OCR_ENGINE
+        PDF2 --> OCR_ENGINE
+        PDF3 --> OCR_ENGINE
+        
+        OCR_ENGINE --> TEXT_EXTRACT
+        TEXT_EXTRACT --> STRUCT_PARSE
+        STRUCT_PARSE --> JSON_META
+        STRUCT_PARSE --> JSON_CHAPTERS
+        STRUCT_PARSE --> JSON_ARTICLES
+        
+        JSON_ARTICLES --> LOAD_JSON
+        LOAD_JSON --> CHECK_LEN
+        CHECK_LEN -->|"Yes"| CHUNK_SPLIT
+        CHECK_LEN -->|"No"| CACHE_CHECK
+        CHUNK_SPLIT --> CACHE_CHECK
+        CACHE_CHECK -->|"Miss"| LLM_EXTRACT
+        CACHE_CHECK -->|"Hit"| NORMALIZE
+        LLM_EXTRACT --> GLEANING
+        GLEANING --> REGEX_REF
+        REGEX_REF --> NORMALIZE
+    end
+    
+    style INPUT fill:#e3f2fd,stroke:#1565c0
+    style OCR_PHASE fill:#fff9c4,stroke:#f57f17
+    style JSON_OUT fill:#e1f5fe,stroke:#0288d1
+    style EXTRACT_PIPE fill:#fff3e0,stroke:#e65100
+    style ENTITY_TYPES fill:#e8f5e9,stroke:#2e7d32

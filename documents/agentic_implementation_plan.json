@@ -1,0 +1,247 @@
+{
+  "project": "Legal Graph Agentic Query System",
+  "version": "1.0.0",
+  "created_date": "2026-02-08",
+  "status": "in_progress",
+  
+  "architecture": {
+    "flow": [
+      {
+        "step": 1,
+        "name": "Query Analysis & Planning",
+        "component": "QueryPlanner",
+        "file": "query/agentic/planner.py",
+        "input": "user_question",
+        "output": "QueryPlan"
+      },
+      {
+        "step": 2,
+        "name": "Reasoning Loop",
+        "component": "ReasoningLoop",
+        "file": "query/agentic/reasoning_loop.py",
+        "input": "QueryPlan",
+        "output": "AccumulatedContext",
+        "sub_steps": [
+          {"name": "Retrieve", "component": "ContextRetriever"},
+          {"name": "Evaluate", "component": "ContextEvaluator"},
+          {"name": "Decide", "logic": "confidence >= threshold or max_iterations"},
+          {"name": "Refine", "condition": "if continuing loop"}
+        ],
+        "max_iterations": 3
+      },
+      {
+        "step": 3,
+        "name": "Response Generation with Citation",
+        "component": "CitationResponseGenerator",
+        "file": "query/agentic/citation_generator.py",
+        "input": ["question", "AccumulatedContext"],
+        "output": "DraftResponse"
+      },
+      {
+        "step": 4,
+        "name": "Self-Reflection & Verification",
+        "component": "SelfReflector",
+        "file": "query/agentic/self_reflector.py",
+        "input": ["question", "DraftResponse", "AccumulatedContext"],
+        "output": "VerificationResult"
+      }
+    ]
+  },
+  
+  "data_structures": {
+    "QueryPlan": {
+      "fields": [
+        {"name": "original_query", "type": "str"},
+        {"name": "intent", "type": "str", "enum": ["factual", "procedural", "comparative", "multi_part"]},
+        {"name": "complexity", "type": "str", "enum": ["simple", "moderate", "complex"]},
+        {"name": "sub_questions", "type": "List[str]"},
+        {"name": "retrieval_strategy", "type": "str", "enum": ["entity_focused", "relationship_focused", "hybrid"]},
+        {"name": "initial_keywords", "type": "Dict[str, List[str]]"},
+        {"name": "reasoning", "type": "str"}
+      ]
+    },
+    "EntityArticleMapping": {
+      "fields": [
+        {"name": "entity_name", "type": "str"},
+        {"name": "entity_type", "type": "str"},
+        {"name": "articles", "type": "List[Dict]"}
+      ]
+    },
+    "AccumulatedContext": {
+      "fields": [
+        {"name": "entities", "type": "List[RetrievedEntity]"},
+        {"name": "relationships", "type": "List[RetrievedRelationship]"},
+        {"name": "articles", "type": "List[RetrievedArticle]"},
+        {"name": "entity_article_map", "type": "Dict[str, EntityArticleMapping]"},
+        {"name": "iteration_history", "type": "List[Dict]"}
+      ]
+    },
+    "Citation": {
+      "fields": [
+        {"name": "id", "type": "str", "example": "[1]"},
+        {"name": "article_number", "type": "str", "example": "Điều 35"},
+        {"name": "article_title", "type": "str"},
+        {"name": "law_name", "type": "str"},
+        {"name": "content_snippet", "type": "str"},
+        {"name": "full_article_id", "type": "str"}
+      ]
+    },
+    "ReasoningStep": {
+      "fields": [
+        {"name": "step_name", "type": "str"},
+        {"name": "step_type", "type": "str", "enum": ["planning", "retrieve", "evaluate", "generate", "reflect"]},
+        {"name": "input_summary", "type": "str"},
+        {"name": "output_summary", "type": "str"},
+        {"name": "full_output", "type": "Dict[str, Any]"},
+        {"name": "timestamp", "type": "str"},
+        {"name": "duration_ms", "type": "int"}
+      ]
+    },
+    "AgenticQueryResult": {
+      "fields": [
+        {"name": "query", "type": "str"},
+        {"name": "answer", "type": "str"},
+        {"name": "citations", "type": "List[Citation]"},
+        {"name": "confidence", "type": "float"},
+        {"name": "reasoning_trace", "type": "List[ReasoningStep]"},
+        {"name": "metadata", "type": "Dict[str, Any]"}
+      ]
+    }
+  },
+  
+  "files_to_create": [
+    {
+      "path": "query/agentic/__init__.py",
+      "description": "Package exports",
+      "priority": 1,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/data_types.py",
+      "description": "All dataclasses for agentic system",
+      "priority": 1,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/prompts.py",
+      "description": "LLM prompts for planning, evaluation, reflection",
+      "priority": 2,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/planner.py",
+      "description": "QueryPlanner - analyze and plan query execution",
+      "priority": 3,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/context_evaluator.py",
+      "description": "ContextEvaluator - assess if context is sufficient",
+      "priority": 4,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/citation_generator.py",
+      "description": "CitationResponseGenerator - generate answer with citations",
+      "priority": 5,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/self_reflector.py",
+      "description": "SelfReflector - verify and refine answer",
+      "priority": 6,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/reasoning_loop.py",
+      "description": "ReasoningLoop - iterative retrieve-evaluate cycle",
+      "priority": 7,
+      "status": "pending"
+    },
+    {
+      "path": "query/agentic/engine.py",
+      "description": "AgenticQueryEngine - main orchestrator",
+      "priority": 8,
+      "status": "pending"
+    },
+    {
+      "path": "query_agentic_cli.py",
+      "description": "CLI for testing agentic query system",
+      "priority": 9,
+      "status": "pending"
+    }
+  ],
+  
+  "entity_article_mapping": {
+    "strategy": "hybrid",
+    "methods": [
+      {
+        "name": "EXTRACTED_FROM relationship",
+        "priority": 1,
+        "query": "MATCH (e:Entity_legal_vn {name: $name})-[:EXTRACTED_FROM]->(d:DIEU_KHOAN) RETURN d"
+      },
+      {
+        "name": "source_ids property",
+        "priority": 2,
+        "description": "Parse source_ids array to get article references"
+      }
+    ],
+    "provenance_tracking": true,
+    "relevance_scoring": {
+      "factors": [
+        {"name": "keyword_match", "weight": 0.4},
+        {"name": "entity_mention", "weight": 0.3},
+        {"name": "title_relevance", "weight": 0.3}
+      ]
+    }
+  },
+  
+  "configuration": {
+    "model": "gemini-2.5-flash",
+    "max_iterations": 3,
+    "confidence_threshold": 0.8,
+    "temperatures": {
+      "planning": 0.3,
+      "evaluation": 0.1,
+      "generation": 0.3,
+      "reflection": 0.2
+    },
+    "trace": {
+      "save_to_file": true,
+      "output_dir": "outputs/traces"
+    }
+  },
+  
+  "test_cases": [
+    {
+      "id": "TC001",
+      "type": "simple_factual",
+      "question": "Tuổi nghỉ hưu của nam giới là bao nhiêu?",
+      "expected_citations": ["Điều 169"]
+    },
+    {
+      "id": "TC002",
+      "type": "procedural",
+      "question": "Thủ tục đăng ký kết hôn gồm những bước nào?",
+      "expected_citations": ["Điều 9", "Điều 10"]
+    },
+    {
+      "id": "TC003",
+      "type": "comparative",
+      "question": "So sánh quyền nghỉ phép của người lao động làm việc theo hợp đồng 1 năm và hợp đồng không xác định thời hạn",
+      "expected_citations": ["Điều 113", "Điều 114"]
+    },
+    {
+      "id": "TC004",
+      "type": "complex",
+      "question": "Trong trường hợp nào người lao động được đơn phương chấm dứt hợp đồng mà không cần báo trước?",
+      "expected_citations": ["Điều 35"]
+    },
+    {
+      "id": "TC005",
+      "type": "multi_part",
+      "question": "Người lao động có những quyền gì và nghĩa vụ gì theo Bộ luật Lao động?",
+      "expected_citations": ["Điều 5", "Điều 6"]
+    }
+  ]
+}

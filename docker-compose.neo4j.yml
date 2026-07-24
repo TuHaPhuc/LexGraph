@@ -1,0 +1,35 @@
+# Neo4j Local Docker — Legal Knowledge Graph
+# ============================================
+# Community Edition, persistent volumes, optimized for 62GB RAM server.
+#
+# Usage:
+#   docker compose -f docker-compose.neo4j.yml up -d
+#   docker compose -f docker-compose.neo4j.yml logs -f
+#   docker compose -f docker-compose.neo4j.yml down
+#
+# Browser UI: http://localhost:7474
+# Bolt:       neo4j://localhost:7687
+
+services:
+  neo4j:
+    image: neo4j:5.26.0
+    container_name: neo4j-legal
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ${HOME}/neo4j-legal/data:/data
+      - ${HOME}/neo4j-legal/logs:/logs
+      - ${HOME}/neo4j-legal/plugins:/plugins
+    environment:
+      # Authentication
+      - NEO4J_AUTH=neo4j/legal_graph_2026!
+      # Memory — tuned for server with 62GB RAM
+      - NEO4J_server_memory_pagecache_size=4G
+      - NEO4J_server_memory_heap_initial__size=2G
+      - NEO4J_server_memory_heap_max__size=4G
+      # JVM — crash on OOM instead of limping
+      - NEO4J_server_jvm_additional=-XX:+ExitOnOutOfMemoryError
+      # Performance
+      - NEO4J_db_tx__log_rotation_size=256M
+      # Listening on all interfaces (required for Docker)
+      - NEO4J_server_default__listen__address=0.0.0.0

@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Agentic Query Pipeline - Demo Tương Tác</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card.active {
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3);
+        }
+        .data-flow {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .json-key { color: #2563eb; }
+        .json-string { color: #059669; }
+        .json-number { color: #dc2626; }
+        .json-boolean { color: #7c3aed; }
+        pre {
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+        .thinking-bubble {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+        .arrow-down {
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 20px solid #3b82f6;
+            margin: 0 auto;
+        }
+        .loop-indicator {
+            border: 3px dashed #f59e0b;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-8 px-4 shadow-lg">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-3xl font-bold mb-2">🎯 Agentic Query Pipeline - Demo Tương Tác</h1>
+            <p class="text-blue-100">Hiểu quy trình xử lý câu hỏi pháp luật từng bước với dữ liệu thực tế</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button onclick="showStep(0)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="0">
+                    🚦 Routing
+                </button>
+                <button onclick="showStep(1)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="1">
+                    📋 Planning
+                </button>
+                <button onclick="showStep(2)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="2">
+                    🔍 Retrieve
+                </button>
+                <button onclick="showStep(3)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="3">
+                    📊 Evaluate
+                </button>
+                <button onclick="showStep(4)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="4">
+                    📖 Direct Fetch
+                </button>
+                <button onclick="showStep(5)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="5">
+                    🔄 Refine
+                </button>
+                <button onclick="showStep(6)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="6">
+                    ✍️ Generate
+                </button>
+                <button onclick="showStep(7)" class="step-btn px-4 py-2 rounded-full bg-gray-200 hover:bg-blue-500 hover:text-white transition-all" data-step="7">
+                    🪞 Reflect
+                </button>
+                <button onclick="showStep('all')" class="step-btn px-4 py-2 rounded-full bg-purple-500 text-white hover:bg-purple-600 transition-all">
+                    📊 Xem tất cả
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Mock Input -->
+        <section class="mb-8 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border-2 border-green-300">
+            <h2 class="text-xl font-bold text-green-800 mb-4">💬 CÂU HỎI CỦA NGƯỜI DÙNG (Input đầu vào)</h2>
+            <div class="bg-white rounded-lg p-4 shadow-inner">
+                <p class="text-lg font-medium text-gray-800" id="user-query">
+                    "Người lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp nào?"
+                </p>
+            </div>
+            <div class="mt-4 text-sm text-green-700">
+                <strong>📍 Ý nghĩa:</strong> Đây là câu hỏi về quyền của người lao động trong Bộ luật Lao động. 
+                Hệ thống sẽ tìm kiếm các điều khoản liên quan và trả lời chi tiết.
+            </div>
+        </section>
+
+        <!-- Step 0: Routing -->
+        <section id="step-0" class="step-section mb-8">
+            <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-orange-500">
+                <div class="bg-orange-50 px-6 py-4 border-b">
+                    <h2 class="text-xl font-bold text-orange-800">
+                        🚦 BƯỚC 0: Non-Legal Routing (Phân loại câu hỏi)
+                    </h2>
+                    <p class="text-orange-600 text-sm mt-1">Xác định xem câu hỏi có liên quan đến pháp luật không</p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Explanation -->
+                    <div class="thinking-bubble rounded-lg p-4 mb-6">
+                        <h3 class="font-bold text-amber-800 mb-2">💭 HỆ THỐNG SUY NGHĨ:</h3>
+                        <p class="text-amber-900">
+                            "Hmm, người dùng hỏi về 'đơn phương chấm dứt hợp đồng lao động'. Đây là thuật ngữ pháp lý, 
+                            liên quan đến Bộ luật Lao động. Câu hỏi này CẦN được xử lý bởi hệ thống pháp luật."
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Input -->
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h3 class="font-bold text-blue-800 mb-3">📥 INPUT (Đầu vào)</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"query"</span>: <span class="json-string">"Người lao động có quyền 
+  đơn phương chấm dứt hợp đồng 
+  lao động trong trường hợp nào?"</span>
+}</pre>
+                        </div>
+
+                        <!-- Output -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT (Đầu ra)</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"is_legal_question"</span>: <span class="json-boolean">true</span>,
+  <span class="json-key">"confidence"</span>: <span class="json-number">0.95</span>,
+  <span class="json-key">"reason"</span>: <span class="json-string">"Câu hỏi đề cập đến 
+  'hợp đồng lao động', 'đơn phương 
+  chấm dứt' - thuật ngữ pháp lý"</span>
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- Decision -->
+                    <div class="mt-6 p-4 bg-green-100 rounded-lg border border-green-300">
+                        <p class="text-green-800">
+                            <span class="font-bold">✅ QUYẾT ĐỊNH:</span> 
+                            is_legal_question = TRUE → Tiếp tục sang bước Planning
+                        </p>
+                    </div>
+
+                    <!-- What if -->
+                    <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                        <p class="text-gray-700 text-sm">
+                            <span class="font-bold">❓ Nếu is_legal_question = FALSE:</span> 
+                            Hệ thống sẽ trả lời trực tiếp bằng LLM chung, không cần tìm kiếm trong cơ sở dữ liệu pháp luật.
+                            <br>
+                            <em>Ví dụ: "Hôm nay thời tiết thế nào?" → Trả lời ngay, không cần agentic pipeline.</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arrow -->
+        <div class="arrow-container text-center my-4 step-section" id="arrow-0">
+            <div class="arrow-down"></div>
+            <p class="text-blue-600 font-medium mt-2 text-sm">Chuyển sang Planning...</p>
+        </div>
+
+        <!-- Step 1: Planning -->
+        <section id="step-1" class="step-section mb-8">
+            <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-blue-500">
+                <div class="bg-blue-50 px-6 py-4 border-b">
+                    <h2 class="text-xl font-bold text-blue-800">
+                        📋 BƯỚC 1: Query Planning (Lập kế hoạch tìm kiếm)
+                    </h2>
+                    <p class="text-blue-600 text-sm mt-1">Phân tích câu hỏi và xác định chiến lược tìm kiếm</p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Explanation -->
+                    <div class="thinking-bubble rounded-lg p-4 mb-6">
+                        <h3 class="font-bold text-amber-800 mb-2">💭 HỆ THỐNG SUY NGHĨ:</h3>
+                        <p class="text-amber-900">
+                            "Để trả lời câu hỏi này, tôi cần tìm:
+                            <br>• <strong>Từ khóa chính:</strong> 'đơn phương chấm dứt hợp đồng', 'người lao động', 'quyền'
+                            <br>• <strong>Loại văn bản:</strong> Bộ luật Lao động (vì liên quan đến lao động)
+                            <br>• <strong>Entities:</strong> Điều khoản về quyền NLĐ, các trường hợp được phép chấm dứt"
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Input -->
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h3 class="font-bold text-blue-800 mb-3">📥 INPUT</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"query"</span>: <span class="json-string">"Người lao động có quyền 
+  đơn phương chấm dứt HĐLĐ..."</span>,
+  <span class="json-key">"is_legal_question"</span>: <span class="json-boolean">true</span>
+}</pre>
+                            <p class="text-xs text-gray-500 mt-2">
+                                ← Nhận từ bước Routing
+                            </p>
+                        </div>
+
+                        <!-- Output -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"keywords"</span>: [
+    <span class="json-string">"đơn phương chấm dứt hợp đồng"</span>,
+    <span class="json-string">"quyền người lao động"</span>,
+    <span class="json-string">"trường hợp chấm dứt HĐLĐ"</span>
+  ],
+  <span class="json-key">"doc_types"</span>: [<span class="json-string">"Bộ luật"</span>],
+  <span class="json-key">"intent"</span>: <span class="json-string">"tìm quy định pháp luật"</span>,
+  <span class="json-key">"entities"</span>: [
+    <span class="json-string">"Bộ luật Lao động 2019"</span>,
+    <span class="json-string">"Điều 35"</span>
+  ],
+  <span class="json-key">"thinking"</span>: <span class="json-string">"Câu hỏi về quyền 
+  NLĐ đơn phương chấm dứt HĐLĐ, 
+  cần tìm trong BLLĐ 2019..."</span>
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- Data Flow Highlight -->
+                    <div class="mt-6 p-4 bg-purple-100 rounded-lg border border-purple-300">
+                        <h4 class="font-bold text-purple-800 mb-2">🔗 DỮ LIỆU CHUYỂN TIẾP:</h4>
+                        <ul class="text-purple-900 text-sm space-y-1">
+                            <li>• <code class="bg-white px-1 rounded">keywords</code> → Được dùng ở bước Retrieve để tìm trong ChromaDB</li>
+                            <li>• <code class="bg-white px-1 rounded">doc_types</code> → Lọc kết quả theo loại văn bản</li>
+                            <li>• <code class="bg-white px-1 rounded">entities</code> → Tìm trực tiếp trong Neo4j graph</li>
+                            <li>• <code class="bg-white px-1 rounded">thinking</code> → Lưu vào thinking_trace để theo dõi quá trình</li>
+                        </ul>
+                    </div>
+
+                    <!-- LLM Prompt -->
+                    <details class="mt-6">
+                        <summary class="cursor-pointer text-blue-600 font-medium bg-blue-50 p-3 rounded-lg hover:bg-blue-100">
+                            📝 XEM PROMPT ĐẦY ĐỦ GỬI CHO LLM (QUERY_ANALYSIS_PROMPT)
+                        </summary>
+                        <div class="mt-3 p-4 bg-gray-900 rounded-lg overflow-x-auto">
+                            <pre class="text-green-400 text-xs leading-relaxed"><code>Bạn là Query Analyzer chuyên nghiệp cho hệ thống tra cứu pháp luật Việt Nam.
+
+## Nhiệm vụ QUAN TRỌNG NHẤT
+**BƯỚC 1**: Xác định câu hỏi có LIÊN QUAN ĐẾN PHÁP LUẬT hay không.
+**BƯỚC 2**: Nếu liên quan pháp luật → phân tích chi tiết. Nếu KHÔNG → phân loại và dừng.
+
+## Câu hỏi cần phân tích
+{question}
+
+## Intent (Ý định của câu hỏi pháp luật)
+- **factual**: Hỏi về sự kiện, con số cụ thể (VD: "Tuổi nghỉ hưu là bao nhiêu?")
+- **procedural**: Hỏi về quy trình, thủ tục (VD: "Thủ tục đăng ký kết hôn?")
+- **comparative**: So sánh giữa các đối tượng
+- **definitional**: Hỏi định nghĩa, khái niệm
+- **conditional**: Hỏi điều kiện, trường hợp
+- **multi_part**: Câu hỏi nhiều phần
+
+## Complexity (Độ phức tạp)
+- **simple**: 1 khái niệm, 1-2 điều luật
+- **moderate**: 2-3 khái niệm, 2-4 điều luật
+- **complex**: Nhiều khái niệm, cần reasoning
+
+## Retrieval Strategy
+- **entity_focused**: Câu hỏi về entity cụ thể
+- **relationship_focused**: Câu hỏi về mối quan hệ, quy trình
+- **hybrid**: Cần cả entity và relationship
+- **article_direct**: Tìm trực tiếp điều luật
+
+## Output Format (JSON)
+{
+  "is_legal_question": true,
+  "intent": "factual|procedural|...",
+  "complexity": "simple|moderate|complex",
+  "sub_questions": ["..."],
+  "retrieval_strategy": "hybrid|...",
+  "keywords": {
+    "high_level": ["khái niệm trừu tượng"],
+    "low_level": ["thực thể cụ thể"]
+  },
+  "reasoning": "Giải thích ngắn gọn"
+}</code></pre>
+                        </div>
+                    </details>
+
+                    <!-- Intent & Complexity Table -->
+                    <div class="mt-6 grid md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <h4 class="font-bold text-blue-800 mb-3">🎯 INTENT (Loại câu hỏi)</h4>
+                            <table class="w-full text-xs">
+                                <tr class="border-b"><td class="py-1 font-medium">factual</td><td>"Tuổi nghỉ hưu là bao nhiêu?"</td></tr>
+                                <tr class="border-b"><td class="py-1 font-medium">procedural</td><td>"Thủ tục đăng ký kết hôn?"</td></tr>
+                                <tr class="border-b"><td class="py-1 font-medium">comparative</td><td>"So sánh HĐLĐ xác định và không xác định?"</td></tr>
+                                <tr class="border-b"><td class="py-1 font-medium">definitional</td><td>"Hợp đồng lao động là gì?"</td></tr>
+                                <tr class="border-b"><td class="py-1 font-medium">conditional</td><td>"Khi nào được đơn phương chấm dứt HĐLĐ?"</td></tr>
+                                <tr><td class="py-1 font-medium">multi_part</td><td>"Quyền và nghĩa vụ của NLĐ?"</td></tr>
+                            </table>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <h4 class="font-bold text-yellow-800 mb-3">📊 COMPLEXITY (Độ phức tạp)</h4>
+                            <table class="w-full text-xs">
+                                <tr class="border-b"><td class="py-1 font-medium">simple</td><td>1-2 điều luật</td><td>~1 iteration</td></tr>
+                                <tr class="border-b"><td class="py-1 font-medium">moderate</td><td>2-4 điều luật</td><td>~1-2 iterations</td></tr>
+                                <tr><td class="py-1 font-medium">complex</td><td>4+ điều luật</td><td>~2 iterations</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arrow -->
+        <div class="arrow-container text-center my-4 step-section" id="arrow-1">
+            <div class="arrow-down"></div>
+            <p class="text-blue-600 font-medium mt-2 text-sm">Chuyển sang Retrieve...</p>
+        </div>
+
+        <!-- Reasoning Loop Container -->
+        <div class="loop-indicator p-6 mb-8">
+            <div class="text-center mb-4">
+                <span class="bg-amber-500 text-white px-4 py-2 rounded-full font-bold">
+                    🔄 REASONING LOOP (Vòng lặp suy luận - Tối đa 2 iterations)
+                </span>
+            </div>
+
+            <!-- Loop Parameters -->
+            <div class="bg-amber-50 rounded-lg p-4 mb-6 text-sm">
+                <h4 class="font-bold text-amber-800 mb-2">⚙️ THAM SỐ LOOP (trong code):</h4>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white p-3 rounded">
+                        <code class="text-blue-600">max_iterations = 2</code>
+                        <p class="text-gray-600 text-xs mt-1">Số lần lặp tối đa</p>
+                    </div>
+                    <div class="bg-white p-3 rounded">
+                        <code class="text-green-600">confidence_threshold = 0.7</code>
+                        <p class="text-gray-600 text-xs mt-1">Ngưỡng để dừng</p>
+                    </div>
+                    <div class="bg-white p-3 rounded">
+                        <code class="text-purple-600">is_sufficient = confidence ≥ 0.7</code>
+                        <p class="text-gray-600 text-xs mt-1">Công thức xác định</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Retrieve -->
+            <section id="step-2" class="step-section mb-6">
+                <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-cyan-500">
+                    <div class="bg-cyan-50 px-6 py-4 border-b">
+                        <h2 class="text-xl font-bold text-cyan-800">
+                            🔍 BƯỚC 2a: Retrieve Context (Tìm kiếm ngữ cảnh)
+                        </h2>
+                        <p class="text-cyan-600 text-sm mt-1">5 sub-steps: <strong>Cache → Pre-filter → LLM Select → Relationships → Articles</strong></p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- Warning about ChromaDB -->
+                        <div class="bg-yellow-50 border border-yellow-300 rounded-lg p-3 mb-6 text-sm">
+                            <p class="text-yellow-800">
+                                <strong>⚠️ LƯU Ý:</strong> Agentic Query <strong>KHÔNG dùng ChromaDB vector search</strong>. 
+                                Retrieval dựa hoàn toàn vào Neo4j + LLM Entity Selection.
+                            </p>
+                        </div>
+
+                        <!-- 5 Sub-steps Visual -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-cyan-800 mb-4">📊 5 BƯỚC CHI TIẾT TRONG RETRIEVE:</h4>
+                            
+                            <!-- Step Flow -->
+                            <div class="flex flex-wrap items-center justify-center gap-2 text-sm mb-6">
+                                <span class="bg-gray-200 text-gray-800 px-3 py-2 rounded font-bold">Keywords</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-blue-100 text-blue-800 px-3 py-2 rounded">1️⃣ Cache</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-2 rounded">2️⃣ Pre-filter</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-pink-100 text-pink-800 px-3 py-2 rounded">3️⃣ LLM Select</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-orange-100 text-orange-800 px-3 py-2 rounded">4️⃣ Relations</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-2 rounded">5️⃣ Articles</span>
+                            </div>
+
+                            <!-- Sub-step 1: Entity Cache -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-blue-50 p-3 font-medium text-blue-800 hover:bg-blue-100">
+                                    1️⃣ LOAD ENTITY CACHE (Chỉ chạy 1 lần khi khởi động)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Query tất cả entities từ Neo4j, loại bỏ entities structural:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+MATCH (n:Entity_legal_vn)
+WHERE n.entity_type IS NOT NULL 
+  AND n.entity_type &lt;&gt; 'CHUONG'           <span class="text-gray-500">-- Bỏ qua chương</span>
+  AND n.entity_type &lt;&gt; 'VAN_BAN_GOC'       <span class="text-gray-500">-- Bỏ qua văn bản gốc</span>
+  AND n.entity_type &lt;&gt; 'VAN_BAN_PHAM_LUAT' <span class="text-gray-500">-- Bỏ qua văn bản phạm luật</span>
+RETURN n.id, n.name, n.entity_type, n.description, n.source_ids
+
+<span class="text-yellow-400">// Kết quả: Cache ~31,000 entities</span>
+<span class="text-yellow-400">// Mỗi entity có: id, name, name_lower, entity_type, description, source_ids</span></pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>context_retriever.py</code> → <code>_load_all_entities()</code></p>
+                                </div>
+                            </details>
+
+                            <!-- Sub-step 2: Pre-filter -->
+                            <details class="mb-3 border rounded-lg" open>
+                                <summary class="cursor-pointer bg-purple-50 p-3 font-medium text-purple-800 hover:bg-purple-100">
+                                    2️⃣ PRE-FILTER bằng TEXT MATCHING (Giảm từ 31K → 200-2000 entities)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Dùng <strong>keywords từ QueryPlan</strong> để lọc entities:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Input: keywords từ bước Planning</span>
+keywords = ["nghỉ hưu", "tuổi lao động", "người lao động"]
+keywords_lower = [k.lower() for k in keywords]
+
+filtered_entities = []
+for entity in all_entities_cache:  <span class="text-gray-500"># 31,000+ entities</span>
+    entity_name_lower = entity['name'].lower()
+    entity_desc_lower = entity.get('description', '').lower()
+    source_ids_str = ' '.join(entity.get('source_ids', [])).lower()
+    
+    <span class="text-yellow-400"># Check nếu keyword khớp với name, description, hoặc source_ids</span>
+    for kw in keywords_lower:
+        if (kw in entity_name_lower or 
+            kw in entity_desc_lower or 
+            kw in source_ids_str):
+            filtered_entities.append(entity)
+            break
+
+<span class="text-yellow-400"># Nếu quá ít (&lt;50), thêm entities với legal types: QUY_DINH, QUYEN, NGHIA_VU...</span>
+<span class="text-yellow-400"># Cap tối đa: 2000 entities để gửi cho LLM</span></pre>
+                                    <div class="mt-3 p-2 bg-purple-50 rounded text-sm">
+                                        <p><strong>📊 Kết quả:</strong> Từ ~31,000 entities → <strong>200-2000 filtered entities</strong></p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>context_retriever.py</code> → <code>_llm_entity_extraction()</code> dòng 491-508</p>
+                                </div>
+                            </details>
+
+                            <!-- Sub-step 3: LLM Selection -->
+                            <details class="mb-3 border rounded-lg" open>
+                                <summary class="cursor-pointer bg-pink-50 p-3 font-medium text-pink-800 hover:bg-pink-100">
+                                    3️⃣ LLM ENTITY SELECTION (Gemini chọn 5-15 entities liên quan nhất)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Gửi filtered entities + question cho Gemini:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Format entities cho LLM (bao gồm source_ids)</span>
+entity_list_str = "\n".join([
+    f"- {e['name']} (type: {e['entity_type']}) [refs: {', '.join(e['source_ids'][:2])}]"
+    for e in filtered_entities
+])
+
+<span class="text-yellow-400"># Prompt gửi cho Gemini</span>
+prompt = f"""
+Bạn là một chuyên gia phân tích pháp luật Việt Nam.
+
+Danh sách entities từ hệ thống tri thức pháp luật:
+{entity_list_str}
+
+Câu hỏi của người dùng: "{query_text}"
+
+Nhiệm vụ: Chọn ra TỐI THIỂU 5 và TỐI ĐA 15 thực thể LIÊN QUAN NHẤT.
+
+Yêu cầu:
+- Ưu tiên entities có references (refs) liên quan đến chủ đề
+- Ưu tiên entities cụ thể hơn entities chung chung
+
+Output JSON: {{ "selected_entities": ["Entity 1", ...] }}
+"""
+
+<span class="text-yellow-400"># Response từ Gemini:</span>
+{{ "selected_entities": ["tuổi nghỉ hưu", "người lao động cao tuổi", ...] }}</pre>
+                                    <div class="mt-3 p-2 bg-pink-50 rounded text-sm">
+                                        <p><strong>📊 Kết quả:</strong> <strong>5-15 selected entities</strong> do Gemini chọn (semantic matching)</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>context_retriever.py</code> → <code>_llm_entity_extraction()</code> dòng 535-600</p>
+                                </div>
+                            </details>
+
+                            <!-- Sub-step 4: Get Relationships -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-orange-50 p-3 font-medium text-orange-800 hover:bg-orange-100">
+                                    4️⃣ GET RELATIONSHIPS từ Neo4j (1-hop connections)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Lấy relationships của các entities đã chọn:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Input: tên các entities đã chọn</span>
+selected_entity_names = ["tuổi nghỉ hưu", "người lao động cao tuổi", ...]
+
+<span class="text-yellow-400"># Cypher query: Lấy 1-hop relationships</span>
+MATCH (s:Entity_legal_vn)-[r]->(t:Entity_legal_vn)
+WHERE s.name IN $names OR t.name IN $names
+RETURN s.name as source, 
+       type(r) as rel_type, 
+       t.name as target,
+       r.description, 
+       r.source_ids
+LIMIT 20
+
+<span class="text-yellow-400"># Kết quả:</span>
+relationships = [
+    {
+        "source_entity": "người lao động",
+        "target_entity": "tuổi nghỉ hưu",
+        "relation_type": "CO_QUYEN",
+        "source_ids": ["Điều 169. Tuổi nghỉ hưu - BLLĐ 2019"]
+    },
+    ...
+]</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>context_retriever.py</code> → <code>_get_relationships_for_entities()</code></p>
+                                </div>
+                            </details>
+
+                            <!-- Sub-step 5: Load Articles -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-green-50 p-3 font-medium text-green-800 hover:bg-green-100">
+                                    5️⃣ LOAD ARTICLE CONTENT từ JSON Files
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Extract và load nội dung điều luật từ source_ids:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Step 1: Thu thập article references từ entities' source_ids</span>
+article_refs = {}
+for entity in selected_entities:
+    for source_id in entity.source_ids:
+        <span class="text-gray-500"># source_id: "Điều 169. Tuổi nghỉ hưu - BLLĐ 2019"</span>
+        article_refs[source_id] = article_refs.get(source_id, 0) + 1
+
+<span class="text-yellow-400"># Step 2: Score by frequency (nhiều entities reference = quan trọng hơn)</span>
+sorted_refs = sorted(article_refs.items(), key=lambda x: x[1], reverse=True)
+
+<span class="text-yellow-400"># Step 3: Parse article_num và law_name từ source_id</span>
+<span class="text-gray-500"># "Điều 169. Tuổi nghỉ hưu - Bộ luật Lao động 2019"</span>
+<span class="text-gray-500">#   → article_num = "Điều 169"</span>
+<span class="text-gray-500">#   → law_name = "Bộ luật Lao động 2019"</span>
+
+<span class="text-yellow-400"># Step 4: Load full content từ JSON files</span>
+<span class="text-gray-500"># Files: data/inputs/*.json, data/inputs-append/*.json</span>
+article_data = _load_article_content_from_json(
+    article_num="169",
+    law_name_hint="Bộ luật Lao động 2019"
+)
+
+<span class="text-yellow-400"># Return: top_k_articles (default 5) với full content</span></pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>context_retriever.py</code> → <code>_get_top_articles_from_entities()</code></p>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Input -->
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h3 class="font-bold text-blue-800 mb-3">📥 INPUT (từ QueryPlan hoặc Refine)</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"question"</span>: <span class="json-string">"Người lao động có quyền 
+  đơn phương chấm dứt HĐLĐ..."</span>,
+  <span class="json-key">"keywords"</span>: {
+    <span class="json-key">"high_level"</span>: [<span class="json-string">"lao động"</span>, <span class="json-string">"hợp đồng"</span>],
+    <span class="json-key">"low_level"</span>: [
+      <span class="json-string">"đơn phương chấm dứt"</span>,
+      <span class="json-string">"quyền người lao động"</span>,
+      <span class="json-string">"Điều 35"</span>
+    ]
+  },
+  <span class="json-key">"strategy"</span>: <span class="json-string">"hybrid"</span>,
+  <span class="json-key">"iteration"</span>: <span class="json-number">1</span>
+}</pre>
+                            </div>
+
+                            <!-- Output -->
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT (AccumulatedContext)</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"entities"</span>: [
+    {<span class="json-key">"name"</span>: <span class="json-string">"Người lao động"</span>, 
+     <span class="json-key">"type"</span>: <span class="json-string">"LEGAL_SUBJECT"</span>}
+  ],
+  <span class="json-key">"relationships"</span>: [
+    {<span class="json-key">"source"</span>: <span class="json-string">"NLĐ"</span>, 
+     <span class="json-key">"rel"</span>: <span class="json-string">"CÓ_QUYỀN"</span>,
+     <span class="json-key">"target"</span>: <span class="json-string">"Đơn phương chấm dứt"</span>}
+  ],
+  <span class="json-key">"articles"</span>: [
+    {
+      <span class="json-key">"article_number"</span>: <span class="json-string">"Điều 35"</span>,
+      <span class="json-key">"article_title"</span>: <span class="json-string">"Quyền đơn phương 
+      chấm dứt HĐLĐ của NLĐ"</span>,
+      <span class="json-key">"law_name"</span>: <span class="json-string">"BLLĐ 2019"</span>,
+      <span class="json-key">"content"</span>: <span class="json-string">"1. NLĐ có quyền..."</span>
+    }
+  ]
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="mt-6 p-4 bg-cyan-50 rounded-lg border border-cyan-200">
+                            <h4 class="font-bold text-cyan-800 mb-2">📊 TÓM TẮT RETRIEVE FLOW:</h4>
+                            <table class="w-full text-sm">
+                                <thead class="bg-cyan-100">
+                                    <tr>
+                                        <th class="px-3 py-2 text-left">Bước</th>
+                                        <th class="px-3 py-2 text-left">Input</th>
+                                        <th class="px-3 py-2 text-left">Output</th>
+                                        <th class="px-3 py-2 text-left">LLM?</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="px-3 py-2">1. Cache</td>
+                                        <td class="px-3 py-2">Neo4j</td>
+                                        <td class="px-3 py-2">~31K entities</td>
+                                        <td class="px-3 py-2">❌</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="px-3 py-2">2. Pre-filter</td>
+                                        <td class="px-3 py-2">Keywords + 31K</td>
+                                        <td class="px-3 py-2">200-2000 entities</td>
+                                        <td class="px-3 py-2">❌</td>
+                                    </tr>
+                                    <tr class="border-b bg-pink-50">
+                                        <td class="px-3 py-2 font-bold">3. LLM Select</td>
+                                        <td class="px-3 py-2">Filtered + Question</td>
+                                        <td class="px-3 py-2">5-15 entities</td>
+                                        <td class="px-3 py-2 font-bold text-pink-600">✅ Gemini</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="px-3 py-2">4. Relationships</td>
+                                        <td class="px-3 py-2">Selected entities</td>
+                                        <td class="px-3 py-2">~20 relationships</td>
+                                        <td class="px-3 py-2">❌ Cypher</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-3 py-2">5. Articles</td>
+                                        <td class="px-3 py-2">source_ids</td>
+                                        <td class="px-3 py-2">5 articles</td>
+                                        <td class="px-3 py-2">❌ JSON</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Code Reference -->
+                        <div class="mt-4 p-3 bg-gray-50 rounded-lg text-sm">
+                            <p class="text-gray-600">
+                                <strong>📁 Files:</strong> 
+                                <code>query/context_retriever.py</code> | 
+                                <code>query/agentic/reasoning_loop.py</code>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arrow -->
+            <div class="arrow-container text-center my-4 step-section" id="arrow-2">
+                <div class="arrow-down"></div>
+                <p class="text-blue-600 font-medium mt-2 text-sm">Chuyển sang Evaluate...</p>
+            </div>
+
+            <!-- Step 3: Evaluate -->
+            <section id="step-3" class="step-section mb-6">
+                <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-yellow-500">
+                    <div class="bg-yellow-50 px-6 py-4 border-b">
+                        <h2 class="text-xl font-bold text-yellow-800">
+                            📊 BƯỚC 2b: Evaluate Context (Đánh giá ngữ cảnh)
+                        </h2>
+                        <p class="text-yellow-600 text-sm mt-1">LLM đánh giá chất lượng và đầy đủ của thông tin - <strong>CÓ LLM PROMPT</strong></p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- Purpose -->
+                        <div class="bg-yellow-100 rounded-lg p-4 mb-6">
+                            <h4 class="font-bold text-yellow-800 mb-3">🎯 MỤC ĐÍCH CỦA EVALUATE:</h4>
+                            <div class="grid md:grid-cols-4 gap-3">
+                                <div class="bg-white p-3 rounded text-center">
+                                    <span class="text-xl">📈</span>
+                                    <p class="font-medium text-yellow-700">Tính Score</p>
+                                    <p class="text-xs text-gray-600">confidence_score</p>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <span class="text-xl">🔍</span>
+                                    <p class="font-medium text-yellow-700">Phát hiện thiếu</p>
+                                    <p class="text-xs text-gray-600">missing_info</p>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <span class="text-xl">💡</span>
+                                    <p class="font-medium text-yellow-700">Gợi ý tìm thêm</p>
+                                    <p class="text-xs text-gray-600">suggestions</p>
+                                </div>
+                                <div class="bg-white p-3 rounded text-center">
+                                    <span class="text-xl">📖</span>
+                                    <p class="font-medium text-yellow-700">Yêu cầu điều luật</p>
+                                    <p class="text-xs text-gray-600">direct_article_requests</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Input -->
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h3 class="font-bold text-blue-800 mb-3">📥 INPUT (từ Retrieve)</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"question"</span>: <span class="json-string">"Người lao động có quyền 
+  đơn phương chấm dứt HĐLĐ khi nào?"</span>,
+  <span class="json-key">"accumulated_context"</span>: {
+    <span class="json-key">"entities"</span>: [
+      {<span class="json-key">"name"</span>: <span class="json-string">"Người lao động"</span>, <span class="json-key">"type"</span>: <span class="json-string">"SUB"</span>},
+      {<span class="json-key">"name"</span>: <span class="json-string">"Đơn phương chấm dứt"</span>, <span class="json-key">"type"</span>: <span class="json-string">"ACT"</span>}
+    ],
+    <span class="json-key">"articles"</span>: [
+      {
+        <span class="json-key">"article_number"</span>: <span class="json-string">"Điều 35"</span>,
+        <span class="json-key">"content"</span>: <span class="json-string">"1. NLĐ có quyền..."</span>
+      }
+    ],
+    <span class="json-key">"relationships"</span>: [...]
+  },
+  <span class="json-key">"iteration"</span>: <span class="json-number">1</span>
+}</pre>
+                            </div>
+
+                            <!-- Output -->
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"confidence_score"</span>: <span class="json-number">0.85</span>,
+  <span class="json-key">"is_sufficient"</span>: <span class="json-boolean">true</span>,
+  <span class="json-key">"entity_coverage"</span>: <span class="json-number">0.9</span>,
+  <span class="json-key">"article_coverage"</span>: <span class="json-number">0.85</span>,
+  <span class="json-key">"relationship_coverage"</span>: <span class="json-number">0.7</span>,
+  <span class="json-key">"missing_info"</span>: [],
+  <span class="json-key">"suggestions"</span>: [],
+  <span class="json-key">"direct_article_requests"</span>: [],
+  <span class="json-key">"evaluation_reasoning"</span>: <span class="json-string">"Điều 35 
+  BLLĐ 2019 trả lời đầy đủ câu hỏi 
+  về quyền NLĐ đơn phương chấm dứt"</span>
+}</pre>
+                                <p class="text-xs text-green-600 mt-2">
+                                    ✅ is_sufficient=true → Loop sẽ DỪNG
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Scoring Explanation -->
+                        <div class="mt-6 p-4 bg-yellow-100 rounded-lg border border-yellow-300">
+                            <h4 class="font-bold text-yellow-800 mb-3">📊 CÁCH CHẤM ĐIỂM (Scoring):</h4>
+                            
+                            <!-- Scoring Formula -->
+                            <div class="bg-white rounded p-3 mb-4 font-mono text-sm">
+                                <p class="text-gray-600">// Công thức chính (do LLM đánh giá):</p>
+                                <p class="text-blue-800">confidence_score = LLM_overall_assessment(question, context)</p>
+                                <p class="text-gray-600 mt-2">// Fallback formula nếu LLM fail:</p>
+                                <p class="text-purple-800">confidence = (entity_score + article_score*2 + relationship_score) / 4</p>
+                                <p class="text-gray-600 mt-2">// Xác định is_sufficient:</p>
+                                <p class="text-green-800">is_sufficient = (confidence_score >= <strong>0.7</strong>)</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                                <div class="bg-white p-3 rounded border-2 border-green-300">
+                                    <p class="font-bold text-green-600">✅ Score ≥ 0.7</p>
+                                    <p class="text-gray-600">is_sufficient = TRUE</p>
+                                    <p class="text-gray-500">→ <strong>DỪNG</strong>, sang Generate</p>
+                                </div>
+                                <div class="bg-white p-3 rounded border-2 border-yellow-300">
+                                    <p class="font-bold text-yellow-600">⚠️ Score < 0.7</p>
+                                    <p class="text-gray-600">iteration < max (2)</p>
+                                    <p class="text-gray-500">→ Direct Fetch + Refine + Loop</p>
+                                </div>
+                                <div class="bg-white p-3 rounded border-2 border-red-300">
+                                    <p class="font-bold text-red-600">❌ Score < 0.7</p>
+                                    <p class="text-gray-600">iteration = max (2)</p>
+                                    <p class="text-gray-500">→ <strong>DỪNG</strong>, proceed với warning</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LLM Prompt for Evaluate -->
+                        <details class="mt-4" open>
+                            <summary class="cursor-pointer text-yellow-600 font-medium bg-yellow-50 p-3 rounded-lg hover:bg-yellow-100">
+                                📝 PROMPT ĐẦY ĐỦ (CONTEXT_EVALUATION_PROMPT) - từ prompts.py
+                            </summary>
+                            <div class="mt-3 p-4 bg-gray-900 rounded-lg overflow-x-auto">
+                                <pre class="text-green-400 text-xs leading-relaxed"><code>Bạn là Context Evaluator cho hệ thống pháp luật Việt Nam.
+
+## NHIỆM VỤ
+Đánh giá xem context đã thu thập được có ĐỦ để trả lời câu hỏi pháp lý hay chưa.
+
+## CÂU HỎI GỐC
+{question}
+
+## CONTEXT HIỆN CÓ
+
+### Entities đã tìm thấy ({entity_count}):
+{entities_text}
+
+### Relationships đã tìm thấy ({relationship_count}):
+{relationships_text}
+
+### Điều luật đã tìm thấy ({article_count}):
+{articles_text}
+
+## TIÊU CHÍ ĐÁNH GIÁ
+
+### 1. Entity Coverage (0-1)
+- Có đủ entities liên quan đến câu hỏi không?
+- Có entity nào thiếu mà cần thiết để trả lời không?
+
+### 2. Article Coverage (0-1)  
+- Có điều luật nào TRỰC TIẾP trả lời câu hỏi không?
+- Điều luật có ĐẦY ĐỦ nội dung cần thiết không?
+
+### 3. Relationship Coverage (0-1)
+- Có mối quan hệ giải thích logic pháp lý không?
+- Các mối quan hệ có hỗ trợ việc trả lời không?
+
+### 4. Overall Confidence (0-1)
+- >= 0.7: ĐỦ để trả lời
+- < 0.7: CẦN THÊM context
+
+## HƯỚNG DẪN ĐẶC BIỆT
+
+### Khi confidence < 0.7:
+1. Liệt kê CỤ THỂ thông tin còn thiếu trong `missing_info`
+2. Đưa ra gợi ý tìm kiếm trong `suggestions`  
+3. Nếu biết chính xác số điều cần lấy, điền vào `direct_article_requests`
+
+### Ví dụ direct_article_requests:
+Nếu câu hỏi về "tuổi nghỉ hưu" mà chưa có Điều 169:
+{
+  "direct_article_requests": [
+    {"article_number": "169", "law_name": "Bộ luật Lao động 2019", "reason": "Quy định tuổi nghỉ hưu"}
+  ]
+}
+
+## OUTPUT FORMAT (JSON)
+{
+  "confidence_score": 0.0-1.0,
+  "is_sufficient": true/false,
+  "entity_coverage": 0.0-1.0,
+  "article_coverage": 0.0-1.0,
+  "relationship_coverage": 0.0-1.0,
+  "missing_info": ["thông tin cụ thể còn thiếu 1", "thông tin 2"],
+  "suggestions": ["gợi ý tìm kiếm 1", "gợi ý 2"],
+  "direct_article_requests": [
+    {"article_number": "X", "law_name": "Tên luật", "reason": "Lý do cần lấy"}
+  ],
+  "evaluation_reasoning": "Giải thích chi tiết đánh giá của bạn"
+}</code></pre>
+                            </div>
+                        </details>
+
+                        <!-- Key Concepts Explanation -->
+                        <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <h4 class="font-bold text-blue-800 mb-3">📚 GIẢI THÍCH CÁC KHÁI NIỆM QUAN TRỌNG:</h4>
+                            
+                            <!-- is_sufficient -->
+                            <div class="mb-4 p-3 bg-white rounded-lg">
+                                <h5 class="font-bold text-green-700 mb-2">1️⃣ is_sufficient (Đã đủ thông tin chưa?)</h5>
+                                <p class="text-gray-700 text-sm mb-2">
+                                    <strong>Định nghĩa:</strong> Cờ boolean cho biết context đã <strong>đủ để trả lời câu hỏi</strong> chưa.
+                                </p>
+                                <div class="grid md:grid-cols-2 gap-2 text-sm">
+                                    <div class="p-2 bg-green-50 rounded">
+                                        <code class="text-green-700">is_sufficient = True</code>
+                                        <p class="text-green-600">→ Confidence ≥ 0.7, DỪNG loop, sang Generation</p>
+                                    </div>
+                                    <div class="p-2 bg-red-50 rounded">
+                                        <code class="text-red-700">is_sufficient = False</code>
+                                        <p class="text-red-600">→ Confidence < 0.7, TIẾP TỤC tìm thêm context</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- missing_info -->
+                            <div class="mb-4 p-3 bg-white rounded-lg">
+                                <h5 class="font-bold text-orange-700 mb-2">2️⃣ missing_info (Thông tin còn thiếu)</h5>
+                                <p class="text-gray-700 text-sm mb-2">
+                                    <strong>Định nghĩa:</strong> Danh sách các thông tin mà hệ thống <strong>nhận ra còn thiếu</strong> để trả lời câu hỏi.
+                                </p>
+                                <pre class="bg-gray-100 p-2 rounded text-xs overflow-x-auto">
+<span class="json-key">"missing_info"</span>: [
+  <span class="json-string">"Thiếu điều luật quy định tuổi nghỉ hưu cụ thể (số tuổi nam, nữ)"</span>,
+  <span class="json-string">"Thiếu thông tin về lộ trình tăng tuổi nghỉ hưu theo năm"</span>
+]</pre>
+                                <p class="text-gray-500 text-xs mt-1">→ Được dùng bởi bước REFINE để tạo keywords mới</p>
+                            </div>
+                            
+                            <!-- suggestions -->
+                            <div class="mb-4 p-3 bg-white rounded-lg">
+                                <h5 class="font-bold text-purple-700 mb-2">3️⃣ suggestions (Gợi ý tìm kiếm)</h5>
+                                <p class="text-gray-700 text-sm mb-2">
+                                    <strong>Định nghĩa:</strong> Danh sách các <strong>gợi ý cụ thể</strong> về cách tìm thêm thông tin (khác với missing_info chỉ mô tả cái thiếu).
+                                </p>
+                                <pre class="bg-gray-100 p-2 rounded text-xs overflow-x-auto">
+<span class="json-key">"suggestions"</span>: [
+  <span class="json-string">"Tìm Điều 169 Bộ luật Lao động 2019 về tuổi nghỉ hưu"</span>,
+  <span class="json-string">"Tìm thêm keyword: tuổi nghỉ hưu nam, tuổi nghỉ hưu nữ"</span>
+]</pre>
+                                <p class="text-gray-500 text-xs mt-1">→ Chỉ ra <em>cách tìm</em> hoặc <em>tìm ở đâu</em></p>
+                            </div>
+                            
+                            <!-- direct_article_requests -->
+                            <div class="p-3 bg-white rounded-lg">
+                                <h5 class="font-bold text-indigo-700 mb-2">4️⃣ direct_article_requests (Yêu cầu lấy điều luật trực tiếp)</h5>
+                                <p class="text-gray-700 text-sm mb-2">
+                                    <strong>Định nghĩa:</strong> Danh sách các điều luật <strong>CỤ THỂ</strong> cần lấy ngay (số điều + tên luật).
+                                </p>
+                                <pre class="bg-gray-100 p-2 rounded text-xs overflow-x-auto">
+<span class="json-key">"direct_article_requests"</span>: [
+  {<span class="json-key">"article_number"</span>: <span class="json-string">"169"</span>, <span class="json-key">"law_name"</span>: <span class="json-string">"Bộ luật Lao động 2019"</span>},
+  {<span class="json-key">"article_number"</span>: <span class="json-string">"170"</span>, <span class="json-key">"law_name"</span>: <span class="json-string">"Bộ luật Lao động 2019"</span>}
+]</pre>
+                                <p class="text-gray-500 text-xs mt-1">→ Được dùng bởi bước DIRECT FETCH để load trực tiếp từ JSON</p>
+                            </div>
+                        </div>
+
+                        <!-- Decision -->
+                        <div class="mt-4 p-4 bg-green-100 rounded-lg border border-green-300">
+                            <p class="text-green-800">
+                                <span class="font-bold">✅ QUYẾT ĐỊNH:</span> 
+                                Score = 0.85 ≥ 0.7 → Đủ thông tin, THOÁT KHỎI LOOP, chuyển sang Generate!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Direct Fetch (Conditional) -->
+            <section id="step-4" class="step-section mb-6">
+                <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-indigo-500">
+                    <div class="bg-indigo-50 px-6 py-4 border-b">
+                        <h2 class="text-xl font-bold text-indigo-800">
+                            📖 BƯỚC 2c: Direct Article Fetch (Tìm trực tiếp điều luật)
+                        </h2>
+                        <p class="text-indigo-600 text-sm mt-1">Load trực tiếp điều luật từ JSON - <strong>KHÔNG CÓ LLM PROMPT</strong> (chỉ file I/O)</p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- When it runs -->
+                        <div class="bg-indigo-100 rounded-lg p-4 mb-6">
+                            <h4 class="font-bold text-indigo-800 mb-2">⚡ KHI NÀO CHẠY:</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white p-3 rounded">
+                                    <p class="font-medium text-green-600">✅ CHẠY khi:</p>
+                                    <code class="text-xs">evaluation.direct_article_requests</code> không rỗng
+                                </div>
+                                <div class="bg-white p-3 rounded">
+                                    <p class="font-medium text-gray-600">⏭️ BỎ QUA khi:</p>
+                                    <code class="text-xs">direct_article_requests = []</code> (danh sách rỗng)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Input -->
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h3 class="font-bold text-blue-800 mb-3">📥 INPUT (từ Evaluate)</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"direct_article_requests"</span>: [
+    {
+      <span class="json-key">"article_number"</span>: <span class="json-string">"169"</span>,
+      <span class="json-key">"law_name"</span>: <span class="json-string">"Bộ luật Lao động 2019"</span>,
+      <span class="json-key">"reason"</span>: <span class="json-string">"Quy định tuổi nghỉ hưu"</span>
+    },
+    {
+      <span class="json-key">"article_number"</span>: <span class="json-string">"170"</span>,
+      <span class="json-key">"law_name"</span>: <span class="json-string">"Bộ luật Lao động 2019"</span>,
+      <span class="json-key">"reason"</span>: <span class="json-string">"Nghỉ hưu ở tuổi thấp hơn"</span>
+    }
+  ]
+}</pre>
+                            </div>
+
+                            <!-- Output -->
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT (Merge vào context)</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"fetched_articles"</span>: [
+    {
+      <span class="json-key">"article_number"</span>: <span class="json-string">"Điều 169"</span>,
+      <span class="json-key">"article_title"</span>: <span class="json-string">"Tuổi nghỉ hưu"</span>,
+      <span class="json-key">"law_name"</span>: <span class="json-string">"BLLĐ 2019"</span>,
+      <span class="json-key">"content"</span>: <span class="json-string">"1. NLĐ bảo đảm 
+      điều kiện về thời gian đóng 
+      BHXH theo quy định được hưởng 
+      lương hưu khi đủ tuổi nghỉ hưu:
+      a) Đủ 60 tuổi 03 tháng (nam)
+         Đủ 55 tuổi 04 tháng (nữ)
+      ..."</span>
+    }
+  ],
+  <span class="json-key">"success_count"</span>: <span class="json-number">2</span>,
+  <span class="json-key">"failed_count"</span>: <span class="json-number">0</span>
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Sub-steps with Code -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-indigo-800 mb-4">📊 4 BƯỚC CHI TIẾT TRONG DIRECT FETCH:</h4>
+                            
+                            <!-- P1 Fix Notice -->
+                            <div class="bg-green-50 border border-green-300 rounded-lg p-3 mb-4 text-sm">
+                                <p class="text-green-800">
+                                    <strong>🔧 P1 FIX:</strong> Detect explicit article references TRƯỚC KHI chạy loop. 
+                                    Nếu query chứa "Điều X" → thêm vào direct_article_requests ngay từ đầu.
+                                </p>
+                            </div>
+                            
+                            <!-- Sub-step 1: Parse Request -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-indigo-50 p-3 font-medium text-indigo-800 hover:bg-indigo-100">
+                                    1️⃣ PARSE ARTICLE REQUEST (Trích xuất số điều và tên luật)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Detect explicit article references trong query hoặc từ evaluation:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Pattern detect explicit article references</span>
+article_pattern = r'[Đđ]i[ềe]u\s*(\d+[a-zA-Z]*)'
+
+def _detect_explicit_article_refs(self, query: str) -> List[Dict]:
+    """P1 FIX: Detect explicit article refs BEFORE loop."""
+    refs = []
+    matches = re.findall(article_pattern, query, re.IGNORECASE)
+    
+    for match in matches:
+        refs.append({
+            "article_number": match,
+            "law_name": None,          <span class="text-gray-500"># Sẽ infer từ context</span>
+            "reason": "Explicit mention in query"
+        })
+    return refs
+
+<span class="text-yellow-400"># Ví dụ: Query "Quy định tại Điều 35 BLLĐ 2019"</span>
+refs = _detect_explicit_article_refs("Quy định tại Điều 35 BLLĐ 2019")
+<span class="text-gray-500"># → [{"article_number": "35", "law_name": None, "reason": "Explicit mention"}]</span></pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_detect_explicit_article_refs()</code></p>
+                                </div>
+                            </details>
+                            
+                            <!-- Sub-step 2: Load from JSON -->
+                            <details class="mb-3 border rounded-lg" open>
+                                <summary class="cursor-pointer bg-indigo-50 p-3 font-medium text-indigo-800 hover:bg-indigo-100">
+                                    2️⃣ LOAD ARTICLE TỪ JSON FILE (File I/O, không có LLM)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Load nội dung điều luật trực tiếp từ files JSON:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+async def _fetch_direct_articles(self, requests: List[Dict]) -> List[Article]:
+    """Fetch articles directly from JSON files."""
+    fetched = []
+    
+    for req in requests:
+        article_num = req.get("article_number", "")
+        law_name = req.get("law_name", "")
+        
+        <span class="text-yellow-400"># Normalize article number: "169" → "Điều 169"</span>
+        if not article_num.lower().startswith("điều"):
+            article_num = f"Điều {article_num}"
+        
+        <span class="text-yellow-400"># Search in JSON files - folders priority order</span>
+        search_folders = [
+            "data/parse-pdf-merged/",
+            "data/inputs/",
+            "data/inputs-append/"
+        ]
+        
+        for folder in search_folders:
+            for json_file in glob.glob(f"{folder}/*.json"):
+                with open(json_file, 'r') as f:
+                    data = json.load(f)
+                    
+                <span class="text-yellow-400"># Match law name if provided</span>
+                if law_name and law_name.lower() not in data.get("law_name", "").lower():
+                    continue
+                    
+                <span class="text-yellow-400"># Search for article in this file</span>
+                for article in data.get("articles", []):
+                    if article_num in article.get("article_number", ""):
+                        fetched.append(self._create_article_object(article, data))
+                        break
+    return fetched</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_fetch_direct_articles()</code></p>
+                                </div>
+                            </details>
+                            
+                            <!-- Sub-step 3: Create Article Object -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-indigo-50 p-3 font-medium text-indigo-800 hover:bg-indigo-100">
+                                    3️⃣ CREATE ARTICLE OBJECT (Chuẩn hóa format)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Chuyển đổi raw JSON thành Article object chuẩn:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def _create_article_object(self, raw_article: Dict, law_data: Dict) -> Article:
+    """Convert raw JSON to Article object."""
+    return Article(
+        article_number=raw_article.get("article_number", ""),
+        article_title=raw_article.get("article_title", ""),
+        law_name=law_data.get("law_name", ""),
+        content=raw_article.get("content", ""),
+        relevance_score=1.0,         <span class="text-gray-500"># Direct fetch = max relevance</span>
+        matched_keywords=[],
+        source="direct_fetch"        <span class="text-gray-500"># Mark source for tracking</span>
+    )
+
+<span class="text-yellow-400"># Result Article object:</span>
+Article(
+    article_number="Điều 169",
+    article_title="Tuổi nghỉ hưu",
+    law_name="Bộ luật Lao động 2019",
+    content="1. Người lao động bảo đảm điều kiện về thời gian...",
+    relevance_score=1.0,
+    source="direct_fetch"
+)</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_create_article_object()</code></p>
+                                </div>
+                            </details>
+                            
+                            <!-- Sub-step 4: Merge into Context -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-indigo-50 p-3 font-medium text-indigo-800 hover:bg-indigo-100">
+                                    4️⃣ MERGE VÀO ACCUMULATED CONTEXT (Tránh duplicate)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Merge articles vào context, kiểm tra trùng lặp:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Trong reasoning_loop.py - _process_direct_fetch()</span>
+def _process_direct_fetch(self, fetched_articles: List[Article]):
+    """Merge fetched articles into accumulated_context."""
+    
+    <span class="text-yellow-400"># Get existing article IDs to avoid duplicates</span>
+    existing_ids = {
+        f"{a.article_number}_{a.law_name}" 
+        for a in self.accumulated_context.articles
+    }
+    
+    for article in fetched_articles:
+        article_id = f"{article.article_number}_{article.law_name}"
+        
+        <span class="text-yellow-400"># Only add if not duplicate</span>
+        if article_id not in existing_ids:
+            self.accumulated_context.articles.append(article)
+            existing_ids.add(article_id)
+            
+            <span class="text-yellow-400"># Log for tracing</span>
+            self._trace(f"Direct fetched: {article.article_number}")
+    
+    <span class="text-yellow-400"># Update statistics</span>
+    self.stats["direct_fetch_count"] += len(fetched_articles)
+    self.stats["total_articles"] = len(self.accumulated_context.articles)</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_process_direct_fetch()</code></p>
+                                </div>
+                            </details>
+                        </div>
+
+                        <!-- Comparison -->
+                        <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="font-bold text-gray-700 mb-2">💡 SO SÁNH VỚI RETRIEVE:</h4>
+                            <table class="w-full text-sm">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="px-3 py-2 text-left">Tiêu chí</th>
+                                        <th class="px-3 py-2 text-left">RETRIEVE</th>
+                                        <th class="px-3 py-2 text-left">DIRECT FETCH</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="px-3 py-2">Cách tìm</td>
+                                        <td class="px-3 py-2">Semantic search</td>
+                                        <td class="px-3 py-2 font-bold text-green-600">Load trực tiếp bằng số điều</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="px-3 py-2">Accuracy</td>
+                                        <td class="px-3 py-2">Có thể miss</td>
+                                        <td class="px-3 py-2 font-bold text-green-600">100% (nếu tồn tại)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-3 py-2">Speed</td>
+                                        <td class="px-3 py-2">Chậm hơn</td>
+                                        <td class="px-3 py-2 font-bold text-green-600">Nhanh (1 file read)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Code Reference -->
+                        <div class="mt-4 p-3 bg-gray-50 rounded-lg text-sm">
+                            <p class="text-gray-600">
+                                <strong>📁 File:</strong> <code>query/agentic/reasoning_loop.py</code> - 
+                                <strong>Method:</strong> <code>_fetch_direct_articles()</code>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 5: Refine Keywords -->
+            <section id="step-5" class="step-section mb-6">
+                <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-pink-500">
+                    <div class="bg-pink-50 px-6 py-4 border-b">
+                        <h2 class="text-xl font-bold text-pink-800">
+                            🔄 BƯỚC 2d: Refine Keywords (Tinh chỉnh từ khóa)
+                        </h2>
+                        <p class="text-pink-600 text-sm mt-1">LLM tạo keywords mới dựa trên missing_info - <strong>CÓ LLM PROMPT</strong></p>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- When it runs -->
+                        <div class="bg-pink-100 rounded-lg p-4 mb-6">
+                            <h4 class="font-bold text-pink-800 mb-2">⚡ KHI NÀO CHẠY:</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div class="bg-white p-3 rounded">
+                                    <p class="font-medium text-green-600">✅ CHẠY khi:</p>
+                                    <code class="text-xs">is_sufficient=false AND iteration < max_iterations</code>
+                                </div>
+                                <div class="bg-white p-3 rounded">
+                                    <p class="font-medium text-gray-600">⏭️ BỎ QUA khi:</p>
+                                    <code class="text-xs">is_sufficient=true OR iteration >= 2</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Input -->
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h3 class="font-bold text-blue-800 mb-3">📥 INPUT (từ Evaluate)</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"question"</span>: <span class="json-string">"Tuổi nghỉ hưu..."</span>,
+  <span class="json-key">"current_keywords"</span>: {
+    <span class="json-key">"high_level"</span>: [<span class="json-string">"nghỉ hưu"</span>],
+    <span class="json-key">"low_level"</span>: [<span class="json-string">"tuổi lao động"</span>]
+  },
+  <span class="json-key">"missing_info"</span>: [
+    <span class="json-string">"Thiếu tuổi cụ thể nam/nữ"</span>,
+    <span class="json-string">"Thiếu lộ trình tăng tuổi"</span>
+  ],
+  <span class="json-key">"suggestions"</span>: [
+    <span class="json-string">"Tìm Điều 169 BLLĐ 2019"</span>
+  ]
+}</pre>
+                            </div>
+
+                            <!-- Output -->
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT (refined_keywords)</h3>
+                                <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"additional_high_level"</span>: [
+    <span class="json-string">"bảo hiểm xã hội"</span>,
+    <span class="json-string">"lương hưu"</span>
+  ],
+  <span class="json-key">"additional_low_level"</span>: [
+    <span class="json-string">"Điều 169"</span>,
+    <span class="json-string">"tuổi nghỉ hưu nam"</span>,
+    <span class="json-string">"tuổi nghỉ hưu nữ"</span>,
+    <span class="json-string">"60 tuổi"</span>,
+    <span class="json-string">"62 tuổi"</span>
+  ],
+  <span class="json-key">"refined_query"</span>: <span class="json-string">"Tuổi nghỉ hưu 
+  nam nữ theo Điều 169 BLLĐ 2019"</span>,
+  <span class="json-key">"reasoning"</span>: <span class="json-string">"Thêm keywords 
+  cụ thể về tuổi và số điều"</span>
+}</pre>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Sub-steps with Code -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-pink-800 mb-4">📊 4 BƯỚC CHI TIẾT TRONG REFINE:</h4>
+                            
+                            <!-- Sub-step 1: Build Prompt -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-pink-50 p-3 font-medium text-pink-800 hover:bg-pink-100">
+                                    1️⃣ BUILD PROMPT (Chuẩn bị dữ liệu cho LLM)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Format missing_info và suggestions thành prompt:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+async def _refine_keywords_with_llm(
+    self,
+    question: str,
+    current_keywords: Dict[str, List[str]],
+    evaluation: ContextEvaluation
+) -> Dict[str, List[str]]:
+    """LLM-based keyword refinement."""
+    
+    <span class="text-yellow-400"># Step 1: Format missing_info as string</span>
+    missing_info_str = "\n".join([
+        f"- {info}" for info in evaluation.missing_info
+    ]) if evaluation.missing_info else "Không có"
+    
+    <span class="text-yellow-400"># Step 2: Format suggestions as string</span>
+    suggestions_str = "\n".join([
+        f"- {s}" for s in evaluation.suggestions
+    ]) if evaluation.suggestions else "Không có"
+    
+    <span class="text-yellow-400"># Step 3: Build prompt from template</span>
+    prompt = KEYWORD_REFINEMENT_PROMPT.format(
+        question=question,
+        current_high_level=", ".join(current_keywords.get("high_level", [])),
+        current_low_level=", ".join(current_keywords.get("low_level", [])),
+        missing_info=missing_info_str,
+        suggestions=suggestions_str
+    )</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_refine_keywords_with_llm()</code> lines 520-545</p>
+                                </div>
+                            </details>
+                            
+                            <!-- Sub-step 2: LLM Call -->
+                            <details class="mb-3 border rounded-lg" open>
+                                <summary class="cursor-pointer bg-pink-50 p-3 font-medium text-pink-800 hover:bg-pink-100">
+                                    2️⃣ GỌI LLM GEMINI (JSON Response Mode)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Gọi Gemini với JSON output format:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Model configuration</span>
+model = self.gemini_client.GenerativeModel(
+    "gemini-2.5-flash",
+    generation_config={
+        "response_mime_type": "application/json",
+        "temperature": 0.3     <span class="text-gray-500"># Lower temperature for consistency</span>
+    }
+)
+
+<span class="text-yellow-400"># Generate with timeout handling</span>
+try:
+    response = await asyncio.wait_for(
+        model.generate_content_async(prompt),
+        timeout=30.0
+    )
+    result_text = response.text
+except asyncio.TimeoutError:
+    <span class="text-gray-500"># Fallback to simple extraction</span>
+    return self._fallback_refine(evaluation)</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_refine_keywords_with_llm()</code></p>
+                                </div>
+                            </details>
+                            
+                            <!-- Sub-step 3: Parse JSON -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-pink-50 p-3 font-medium text-pink-800 hover:bg-pink-100">
+                                    3️⃣ PARSE JSON RESPONSE (Xử lý kết quả)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Parse và validate kết quả từ LLM:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Parse JSON response</span>
+try:
+    refinement = json.loads(result_text)
+except json.JSONDecodeError:
+    <span class="text-gray-500"># Try to fix truncated JSON</span>
+    refinement = self._fix_truncated_json(result_text)
+
+<span class="text-yellow-400"># Extract fields with defaults</span>
+additional_high = refinement.get("additional_high_level", [])
+additional_low = refinement.get("additional_low_level", [])
+reasoning = refinement.get("reasoning", "")
+
+<span class="text-yellow-400"># Log reasoning for trace</span>
+if reasoning:
+    self._trace(f"Keyword refinement: {reasoning}")</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_refine_keywords_with_llm()</code></p>
+                                </div>
+                            </details>
+                            
+                            <!-- Sub-step 4: Merge Keywords -->
+                            <details class="mb-3 border rounded-lg">
+                                <summary class="cursor-pointer bg-pink-50 p-3 font-medium text-pink-800 hover:bg-pink-100">
+                                    4️⃣ MERGE KEYWORDS (Giới hạn số lượng)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Merge keywords mới với cũ, áp dụng caps:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Merge với current keywords (de-duplicate)</span>
+merged_high = list(set(
+    current_keywords.get("high_level", []) + additional_high
+))
+merged_low = list(set(
+    current_keywords.get("low_level", []) + additional_low
+))
+
+<span class="text-yellow-400"># Apply caps để tránh quá nhiều keywords</span>
+MAX_HIGH_LEVEL = 10
+MAX_LOW_LEVEL = 15
+
+final_keywords = {
+    "high_level": merged_high[:MAX_HIGH_LEVEL],
+    "low_level": merged_low[:MAX_LOW_LEVEL]
+}
+
+<span class="text-yellow-400"># Log for debugging</span>
+logger.info(f"Refined keywords: +{len(additional_high)} high, +{len(additional_low)} low")
+
+return final_keywords</pre>
+                                    <div class="mt-3 p-2 bg-pink-50 rounded text-sm">
+                                        <p><strong>📊 Caps:</strong> high_level tối đa <strong>10</strong>, low_level tối đa <strong>15</strong> keywords</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_refine_keywords_with_llm()</code></p>
+                                </div>
+                            </details>
+                            
+                            <!-- Fallback Logic -->
+                            <details class="mb-3 border border-yellow-300 rounded-lg bg-yellow-50">
+                                <summary class="cursor-pointer p-3 font-medium text-yellow-800 hover:bg-yellow-100">
+                                    ⚠️ FALLBACK REFINEMENT (Khi LLM fail)
+                                </summary>
+                                <div class="p-4 bg-white">
+                                    <p class="text-sm text-gray-700 mb-3">Nếu LLM timeout hoặc error, dùng simple extraction:</p>
+                                    <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def _fallback_refine(self, evaluation: ContextEvaluation) -> Dict:
+    """Simple keyword extraction from missing_info."""
+    additional = []
+    
+    <span class="text-yellow-400"># Extract keywords from missing_info</span>
+    for info in evaluation.missing_info:
+        <span class="text-gray-500"># Simple word extraction (no LLM)</span>
+        words = info.split()
+        important_words = [w for w in words if len(w) > 3]
+        additional.extend(important_words[:3])
+    
+    <span class="text-yellow-400"># Extract from suggestions</span>
+    for suggestion in evaluation.suggestions:
+        if "điều" in suggestion.lower():
+            <span class="text-gray-500"># Extract article reference</span>
+            match = re.search(r'[Đđ]i[ềe]u\s*(\d+)', suggestion)
+            if match:
+                additional.append(f"Điều {match.group(1)}")
+    
+    return {
+        "high_level": [],
+        "low_level": list(set(additional))[:10]
+    }</pre>
+                                    <p class="text-xs text-gray-500 mt-2">📁 File: <code>reasoning_loop.py</code> → <code>_fallback_refine()</code></p>
+                                </div>
+                            </details>
+                        </div>
+
+                        <!-- LLM Prompt -->
+                        <details class="mt-6" open>
+                            <summary class="cursor-pointer text-pink-600 font-medium bg-pink-50 p-3 rounded-lg hover:bg-pink-100">
+                                📝 PROMPT ĐẦY ĐỦ (KEYWORD_REFINEMENT_PROMPT) - từ prompts.py
+                            </summary>
+                            <div class="mt-3 p-4 bg-gray-900 rounded-lg overflow-x-auto">
+                                <pre class="text-green-400 text-xs leading-relaxed"><code>Bạn là Keyword Refiner cho hệ thống pháp luật Việt Nam.
+
+## Nhiệm vụ
+Dựa trên đánh giá context, tạo thêm keywords để tìm kiếm thông tin còn thiếu.
+
+## Câu hỏi gốc
+{question}
+
+## Keywords đã sử dụng
+- High-level: {current_high_level}
+- Low-level: {current_low_level}
+
+## Thông tin còn thiếu
+{missing_info}
+
+## Gợi ý từ evaluator
+{suggestions}
+
+## Output Format (JSON)
+```json
+{
+  "additional_high_level": ["keyword mới 1"],
+  "additional_low_level": ["keyword mới 2"],
+  "refined_query": "câu hỏi refined nếu cần",
+  "reasoning": "Giải thích tại sao chọn keywords này"
+}
+```</code></pre>
+                            </div>
+                        </details>
+
+                        <!-- Visual Flow -->
+                        <div class="mt-6 p-4 bg-pink-50 rounded-lg">
+                            <h4 class="font-bold text-pink-800 mb-3">🔄 DATA FLOW SAU REFINE:</h4>
+                            <div class="flex flex-wrap items-center gap-2 text-sm">
+                                <span class="bg-orange-100 text-orange-800 px-3 py-2 rounded">missing_info</span>
+                                <span class="text-gray-400">+</span>
+                                <span class="bg-purple-100 text-purple-800 px-3 py-2 rounded">suggestions</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-pink-200 text-pink-800 px-3 py-2 rounded font-bold">🤖 LLM REFINE</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-green-100 text-green-800 px-3 py-2 rounded">refined_keywords</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-cyan-200 text-cyan-800 px-3 py-2 rounded font-bold">🔍 RETRIEVE (iteration +1)</span>
+                            </div>
+                        </div>
+
+                        <!-- Code Reference -->
+                        <div class="mt-4 p-3 bg-gray-50 rounded-lg text-sm">
+                            <p class="text-gray-600">
+                                <strong>📁 File:</strong> <code>query/agentic/reasoning_loop.py</code> - 
+                                <strong>Method:</strong> <code>_refine_keywords_with_llm()</code>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Arrow -->
+        <div class="arrow-container text-center my-4 step-section" id="arrow-5">
+            <div class="arrow-down"></div>
+            <p class="text-blue-600 font-medium mt-2 text-sm">Thoát loop, chuyển sang Generate...</p>
+        </div>
+
+        <!-- Step 6: Generate -->
+        <section id="step-6" class="step-section mb-8">
+            <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-emerald-500">
+                <div class="bg-emerald-50 px-6 py-4 border-b">
+                    <h2 class="text-xl font-bold text-emerald-800">
+                        ✍️ BƯỚC 3: Response Generation (Tạo câu trả lời)
+                    </h2>
+                    <p class="text-emerald-600 text-sm mt-1">LLM tổng hợp thông tin và tạo câu trả lời cuối cùng - <strong>CÓ LLM PROMPT</strong></p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- 2 Modes -->
+                    <div class="bg-emerald-100 rounded-lg p-4 mb-6">
+                        <h4 class="font-bold text-emerald-800 mb-3">🔄 2 CHẾ ĐỘ GENERATION:</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg border-2 border-emerald-300">
+                                <h5 class="font-bold text-emerald-700 flex items-center gap-2">
+                                    <span class="bg-emerald-200 px-2 py-1 rounded text-xs">1</span>
+                                    SIMPLE_CITATION_PROMPT
+                                </h5>
+                                <ul class="text-sm mt-2 space-y-1">
+                                    <li>⚡ Nhanh hơn</li>
+                                    <li>📝 Output ngắn gọn</li>
+                                    <li>🎯 Dùng cho câu hỏi đơn giản</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border-2 border-blue-300">
+                                <h5 class="font-bold text-blue-700 flex items-center gap-2">
+                                    <span class="bg-blue-200 px-2 py-1 rounded text-xs">2</span>
+                                    CITATION_RESPONSE_PROMPT
+                                </h5>
+                                <ul class="text-sm mt-2 space-y-1">
+                                    <li>🧠 Có thinking trace</li>
+                                    <li>📚 Phân tích sâu</li>
+                                    <li>🎯 Dùng cho câu hỏi phức tạp</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Input -->
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h3 class="font-bold text-blue-800 mb-3">📥 INPUT (từ Reasoning Loop)</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"question"</span>: <span class="json-string">"Người lao động có quyền 
+  đơn phương chấm dứt HĐLĐ khi nào?"</span>,
+  <span class="json-key">"accumulated_context"</span>: {
+    <span class="json-key">"articles"</span>: [
+      {
+        <span class="json-key">"article_number"</span>: <span class="json-string">"Điều 35"</span>,
+        <span class="json-key">"article_title"</span>: <span class="json-string">"Quyền NLĐ"</span>,
+        <span class="json-key">"law_name"</span>: <span class="json-string">"BLLĐ 2019"</span>,
+        <span class="json-key">"content"</span>: <span class="json-string">"1. NLĐ có quyền 
+        đơn phương chấm dứt..."</span>,
+        <span class="json-key">"relevance_score"</span>: <span class="json-number">0.92</span>
+      }
+    ],
+    <span class="json-key">"entities"</span>: [...],
+    <span class="json-key">"relationships"</span>: [...]
+  },
+  <span class="json-key">"evaluation"</span>: {
+    <span class="json-key">"confidence_score"</span>: <span class="json-number">0.85</span>,
+    <span class="json-key">"is_sufficient"</span>: <span class="json-boolean">true</span>
+  }
+}</pre>
+                        </div>
+
+                        <!-- Output -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"answer_text"</span>: <span class="json-string">"Theo **[1]**, 
+  người lao động có quyền đơn phương 
+  chấm dứt hợp đồng lao động như sau:
+
+  **1. Trường hợp phải báo trước:**
+  - HĐLĐ xác định thời hạn: 30 ngày
+  - HĐLĐ không xác định: 45 ngày
+
+  **2. Không cần báo trước khi:**
+  - Không được bố trí đúng công việc
+  - Bị ngược đãi, quấy rối
+  - Không trả lương đúng hạn..."</span>,
+  <span class="json-key">"citations"</span>: [
+    {
+      <span class="json-key">"id"</span>: <span class="json-string">"[1]"</span>,
+      <span class="json-key">"article_number"</span>: <span class="json-string">"Điều 35"</span>,
+      <span class="json-key">"law_name"</span>: <span class="json-string">"BLLĐ 2019"</span>,
+      <span class="json-key">"content_snippet"</span>: <span class="json-string">"NLĐ có quyền 
+      đơn phương chấm dứt..."</span>
+    }
+  ]
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- LLM Prompt for Generate -->
+                    <details class="mt-6" open>
+                        <summary class="cursor-pointer text-emerald-600 font-medium bg-emerald-50 p-3 rounded-lg hover:bg-emerald-100">
+                            📝 PROMPT ĐẦY ĐỦ (SIMPLE_CITATION_PROMPT) - từ prompts.py
+                        </summary>
+                        <div class="mt-3 p-4 bg-gray-900 rounded-lg overflow-x-auto">
+                            <pre class="text-green-400 text-xs leading-relaxed"><code>Bạn là AI Tư vấn Pháp luật Việt Nam chuyên nghiệp. Nhiệm vụ của bạn là trả lời 
+câu hỏi pháp lý dựa trên các điều luật được cung cấp.
+
+**LƯU Ý**: Hãy SUY LUẬN VÀ PHÂN TÍCH BẰNG TIẾNG VIỆT trong quá trình thinking của bạn.
+
+## CÂU HỎI
+{question}
+
+## ĐIỀU LUẬT LIÊN QUAN
+{articles_context}
+
+## ĐỊNH DẠNG CÁC ĐIỀU LUẬT ĐÃ ĐƯỢC CUNG CẤP
+Mỗi điều luật được format như sau:
+- **Số điều**: VD: Điều 35, Điều 169...
+- **Tiêu đề**: Tên của điều luật
+- **Văn bản**: Tên văn bản pháp luật (VD: Bộ luật Lao động 2019)
+- **Nội dung**: Toàn văn nội dung điều luật
+
+## HƯỚNG DẪN TRẢ LỜI
+
+### 1. Cấu trúc câu trả lời
+- Trả lời trực tiếp câu hỏi, không vòng vo
+- Sử dụng bullet points hoặc numbering khi liệt kê
+- Highlight điểm quan trọng bằng **bold**
+
+### 2. Trích dẫn điều luật
+- PHẢI trích dẫn điều luật bằng format [1], [2], [3]... trong câu trả lời
+- Đặt citation ngay sau thông tin được trích dẫn
+- VD: "Người lao động có quyền đơn phương chấm dứt hợp đồng [1]"
+
+### 3. Xử lý thông tin
+- CHỈ sử dụng thông tin từ các điều luật được cung cấp
+- KHÔNG bịa đặt hoặc suy diễn quá mức
+- Nếu không đủ thông tin, nói rõ "Dựa trên thông tin được cung cấp..."
+
+## OUTPUT FORMAT (JSON)
+{
+  "answer_text": "Câu trả lời đầy đủ với [1], [2] citations. Dùng **bold** cho điểm quan trọng.",
+  "citations": [
+    {
+      "id": "[1]",
+      "article_number": "Điều X",
+      "article_title": "Tên điều luật",
+      "law_name": "Tên văn bản luật",
+      "content_snippet": "Đoạn trích ngắn gọn từ nội dung (max 150 ký tự)"
+    }
+  ]
+}</code></pre>
+                        </div>
+                    </details>
+
+                    <!-- Complex Response Prompt -->
+                    <details class="mt-4">
+                        <summary class="cursor-pointer text-blue-600 font-medium bg-blue-50 p-3 rounded-lg hover:bg-blue-100">
+                            📝 PROMPT PHỨC TẠP (CITATION_RESPONSE_PROMPT) - cho câu hỏi khó
+                        </summary>
+                        <div class="mt-3 p-4 bg-gray-900 rounded-lg overflow-x-auto">
+                            <pre class="text-green-400 text-xs leading-relaxed"><code>Bạn là chuyên gia tư vấn pháp luật Việt Nam với khả năng phân tích sâu.
+
+## CÂU HỎI  
+{question}
+
+## ĐIỀU LUẬT LIÊN QUAN
+{articles_context}
+
+## ENTITIES LIÊN QUAN (từ Knowledge Graph)
+{entities_context}
+
+## MỐI QUAN HỆ PHÁP LÝ (từ Knowledge Graph)
+{relationships_context}
+
+## THINKING TRACE (quá trình suy luận trước đó)
+{thinking_trace}
+
+## YÊU CẦU PHÂN TÍCH
+
+### 1. Phân tích câu hỏi
+- Xác định loại câu hỏi (định nghĩa, so sánh, quy trình, tình huống)
+- Xác định các yếu tố pháp lý cần trả lời
+
+### 2. Phân tích điều luật
+- Với mỗi điều luật, xác định phần nào áp dụng cho câu hỏi
+- So sánh và đối chiếu nếu có nhiều điều luật
+
+### 3. Tổng hợp câu trả lời
+- Kết hợp thông tin từ điều luật + entities + relationships
+- Trình bày logic, có cấu trúc
+
+## OUTPUT FORMAT (JSON)
+{
+  "thinking": "Quá trình phân tích chi tiết bằng tiếng Việt...",
+  "answer_text": "Câu trả lời với citations [1], [2]...",
+  "citations": [...],
+  "key_points": ["Điểm quan trọng 1", "Điểm quan trọng 2"],
+  "related_articles": ["Điều X", "Điều Y"] // Điều luật liên quan có thể tham khảo thêm
+}</code></pre>
+                        </div>
+                    </details>
+
+                    <!-- Detailed Sub-steps with Code -->
+                    <div class="mt-6 mb-6">
+                        <h4 class="font-bold text-emerald-800 mb-4">📊 5 BƯỚC CHI TIẾT TRONG GENERATE:</h4>
+                        
+                        <!-- Sub-step 1: Format Articles -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-emerald-50 p-3 font-medium text-emerald-800 hover:bg-emerald-100">
+                                1️⃣ FORMAT ARTICLES WITH IDS (Gán ID [1], [2], [3]...)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Gán citation IDs và format articles thành string cho prompt:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def _format_articles_with_ids(self, articles: List[Article]) -> Tuple[str, Dict]:
+    """Format articles with citation IDs [1], [2], etc."""
+    formatted_parts = []
+    id_to_article = {}
+    
+    for idx, article in enumerate(articles, 1):
+        citation_id = f"[{idx}]"
+        id_to_article[citation_id] = article
+        
+        <span class="text-yellow-400"># Format each article with its ID</span>
+        part = f"""
+{citation_id}
+**Số điều**: {article.article_number}
+**Tiêu đề**: {article.article_title}
+**Văn bản**: {article.law_name}
+**Nội dung**:
+{article.content}
+---"""
+        formatted_parts.append(part)
+    
+    return "\n".join(formatted_parts), id_to_article
+
+<span class="text-yellow-400"># Output Example:</span>
+"""
+[1]
+**Số điều**: Điều 35
+**Tiêu đề**: Quyền đơn phương chấm dứt HĐLĐ của NLĐ
+**Văn bản**: Bộ luật Lao động 2019
+**Nội dung**:
+1. Người lao động có quyền đơn phương chấm dứt...
+---
+"""</pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>citation_generator.py</code> → <code>_format_articles_with_ids()</code></p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 2: Choose Prompt -->
+                        <details class="mb-3 border rounded-lg" open>
+                            <summary class="cursor-pointer bg-emerald-50 p-3 font-medium text-emerald-800 hover:bg-emerald-100">
+                                2️⃣ CHOOSE PROMPT (Simple vs Complex)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Chọn prompt template dựa trên độ phức tạp:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+async def generate(
+    self,
+    question: str,
+    context: AccumulatedContext,
+    simple_mode: bool = True,
+    thinking_trace: str = None
+) -> CitationResponse:
+    """Generate response with citations."""
+    
+    <span class="text-yellow-400"># Format articles with IDs</span>
+    articles_context, id_map = self._format_articles_with_ids(context.articles)
+    
+    <span class="text-yellow-400"># Choose prompt based on mode</span>
+    if simple_mode:
+        prompt = SIMPLE_CITATION_PROMPT.format(
+            question=question,
+            articles_context=articles_context
+        )
+    else:
+        <span class="text-gray-500"># Complex mode includes entities, relationships, thinking</span>
+        entities_str = format_entities_for_prompt(context.entities)
+        relations_str = format_relationships_for_prompt(context.relationships)
+        
+        prompt = CITATION_RESPONSE_PROMPT.format(
+            question=question,
+            articles_context=articles_context,
+            entities_context=entities_str,
+            relationships_context=relations_str,
+            thinking_trace=thinking_trace or "Không có"
+        )</pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>citation_generator.py</code> → <code>generate()</code> lines 45-80</p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 3: Configure Thinking -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-emerald-50 p-3 font-medium text-emerald-800 hover:bg-emerald-100">
+                                3️⃣ CONFIGURE THINKING (Gemini 3 Pro)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Cấu hình thinking mode cho Gemini 3 Pro Preview:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Check if model supports thinking</span>
+model_name = self.model_name  <span class="text-gray-500"># "gemini-3-pro-preview" or "gemini-2.5-flash"</span>
+supports_thinking = "gemini-3" in model_name or "2.5" in model_name
+
+<span class="text-yellow-400"># Configure generation settings</span>
+generation_config = {
+    "response_mime_type": "application/json",
+    "temperature": 0.3,
+}
+
+if supports_thinking:
+    generation_config["thinking"] = {
+        "thinking_budget": 5000,       <span class="text-gray-500"># Max thinking tokens</span>
+        "include_thoughts": True       <span class="text-gray-500"># Return thinking in response</span>
+    }
+
+<span class="text-yellow-400"># Alternative: use thinking_level instead</span>
+<span class="text-gray-500"># generation_config["thinking_level"] = "medium"</span>
+<span class="text-gray-500"># Levels: "none", "low", "medium", "high"</span>
+
+model = self.client.GenerativeModel(
+    model_name,
+    generation_config=generation_config
+)</pre>
+                                <div class="mt-3 p-2 bg-blue-50 rounded text-sm">
+                                    <p><strong>🧠 Thinking Levels:</strong> none (0), low (~1K), medium (~5K), high (~10K tokens)</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>citation_generator.py</code> → <code>_configure_model()</code></p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 4: LLM Call with Streaming -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-emerald-50 p-3 font-medium text-emerald-800 hover:bg-emerald-100">
+                                4️⃣ LLM CALL (Hỗ trợ Streaming)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Gọi Gemini với streaming để hiển thị real-time:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+async def generate_stream(
+    self,
+    question: str,
+    context: AccumulatedContext,
+    on_thinking: Callable[[str], None] = None,
+    on_text: Callable[[str], None] = None
+):
+    """Generate with streaming support."""
+    
+    <span class="text-yellow-400"># Start streaming generation</span>
+    response = await model.generate_content_async(
+        prompt,
+        stream=True
+    )
+    
+    full_text = ""
+    async for chunk in response:
+        if hasattr(chunk, 'thinking') and chunk.thinking:
+            <span class="text-gray-500"># Thinking part - show in separate UI</span>
+            if on_thinking:
+                on_thinking(chunk.thinking)
+        
+        if hasattr(chunk, 'text') and chunk.text:
+            <span class="text-gray-500"># Response text - stream to UI</span>
+            full_text += chunk.text
+            if on_text:
+                on_text(chunk.text)
+    
+    return full_text
+
+<span class="text-yellow-400"># Non-streaming alternative:</span>
+response = await model.generate_content_async(prompt)
+result_text = response.text</pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>citation_generator.py</code> → <code>generate_stream()</code></p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 5: Parse and Validate -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-emerald-50 p-3 font-medium text-emerald-800 hover:bg-emerald-100">
+                                5️⃣ PARSE + VALIDATE CITATIONS (Kiểm tra nguồn)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Parse JSON và validate rằng citations khớp với articles đã cung cấp:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def _parse_and_validate(self, result_text: str, id_map: Dict) -> CitationResponse:
+    """Parse JSON and validate citations exist in context."""
+    
+    <span class="text-yellow-400"># Parse JSON response</span>
+    try:
+        data = json.loads(result_text)
+    except json.JSONDecodeError:
+        data = self._fix_truncated_json(result_text)
+    
+    answer_text = data.get("answer_text", "")
+    raw_citations = data.get("citations", [])
+    
+    <span class="text-yellow-400"># Validate each citation</span>
+    validated_citations = []
+    for cit in raw_citations:
+        citation_id = cit.get("id", "")
+        
+        <span class="text-gray-500"># Check if citation ID exists in our context</span>
+        if citation_id in id_map:
+            source_article = id_map[citation_id]
+            validated_citations.append(Citation(
+                id=citation_id,
+                article_number=source_article.article_number,
+                article_title=source_article.article_title,
+                law_name=source_article.law_name,
+                content_snippet=cit.get("content_snippet", "")[:150]
+            ))
+        else:
+            <span class="text-gray-500"># Log invalid citation (LLM hallucination)</span>
+            logger.warning(f"Invalid citation {citation_id} not in context")
+    
+    return CitationResponse(
+        answer_text=answer_text,
+        citations=validated_citations
+    )</pre>
+                                <div class="mt-3 p-2 bg-yellow-50 rounded text-sm">
+                                    <p><strong>⚠️ Validation:</strong> Citations không có trong context sẽ bị loại bỏ (anti-hallucination)</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>citation_generator.py</code> → <code>_parse_and_validate()</code></p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Citation Format -->
+                    <div class="mt-4 p-4 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <h4 class="font-bold text-emerald-800 mb-2">📚 ĐỊNH DẠNG CITATION:</h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-white p-3 rounded">
+                                <p class="font-medium text-gray-700">Inline citation:</p>
+                                <code class="text-emerald-600">"Theo [1], người lao động có quyền..."</code>
+                            </div>
+                            <div class="bg-white p-3 rounded">
+                                <p class="font-medium text-gray-700">Reference list:</p>
+                                <code class="text-emerald-600">[1] Điều 35 - BLLĐ 2019</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arrow -->
+        <div class="arrow-container text-center my-4 step-section" id="arrow-6">
+            <div class="arrow-down"></div>
+            <p class="text-blue-600 font-medium mt-2 text-sm">Chuyển sang Reflect...</p>
+        </div>
+
+        <!-- Step 7: Reflect -->
+        <section id="step-7" class="step-section mb-8">
+            <div class="step-card bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-violet-500">
+                <div class="bg-violet-50 px-6 py-4 border-b">
+                    <h2 class="text-xl font-bold text-violet-800">
+                        🪞 BƯỚC 4: Self-Reflection (Tự đánh giá)
+                    </h2>
+                    <p class="text-violet-600 text-sm mt-1">LLM kiểm tra hallucination và chất lượng câu trả lời - <strong>CÓ LLM PROMPT</strong></p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Purpose -->
+                    <div class="bg-violet-100 rounded-lg p-4 mb-6">
+                        <h4 class="font-bold text-violet-800 mb-3">🎯 MỤC ĐÍCH CỦA REFLECTION:</h4>
+                        <div class="grid md:grid-cols-3 gap-3">
+                            <div class="bg-white p-3 rounded text-center">
+                                <span class="text-2xl">🔍</span>
+                                <p class="font-medium text-violet-700">Phát hiện Hallucination</p>
+                                <p class="text-xs text-gray-600">LLM có bịa thông tin không?</p>
+                            </div>
+                            <div class="bg-white p-3 rounded text-center">
+                                <span class="text-2xl">✅</span>
+                                <p class="font-medium text-violet-700">Verify Citation</p>
+                                <p class="text-xs text-gray-600">Trích dẫn có chính xác không?</p>
+                            </div>
+                            <div class="bg-white p-3 rounded text-center">
+                                <span class="text-2xl">📋</span>
+                                <p class="font-medium text-violet-700">Check Completeness</p>
+                                <p class="text-xs text-gray-600">Trả lời đầy đủ câu hỏi chưa?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Input -->
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h3 class="font-bold text-blue-800 mb-3">📥 INPUT (từ Generate)</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"question"</span>: <span class="json-string">"Người lao động có quyền 
+  đơn phương chấm dứt HĐLĐ khi nào?"</span>,
+  <span class="json-key">"answer"</span>: <span class="json-string">"Theo **[1]**, NLĐ có 
+  quyền đơn phương chấm dứt HĐLĐ 
+  trong các trường hợp:
+  1. Báo trước 30-45 ngày
+  2. Không cần báo trước khi..."</span>,
+  <span class="json-key">"cited_articles"</span>: [
+    {
+      <span class="json-key">"id"</span>: <span class="json-string">"[1]"</span>,
+      <span class="json-key">"article_number"</span>: <span class="json-string">"Điều 35"</span>,
+      <span class="json-key">"law_name"</span>: <span class="json-string">"BLLĐ 2019"</span>,
+      <span class="json-key">"content"</span>: <span class="json-string">"1. NLĐ có quyền 
+      đơn phương chấm dứt HĐLĐ..."</span>
+    }
+  ]
+}</pre>
+                        </div>
+
+                        <!-- Output -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h3 class="font-bold text-green-800 mb-3">📤 OUTPUT</h3>
+                            <pre class="bg-white rounded p-3 overflow-x-auto text-sm">
+{
+  <span class="json-key">"passed"</span>: <span class="json-boolean">true</span>,
+  <span class="json-key">"hallucinations"</span>: [],
+  <span class="json-key">"errors"</span>: [],
+  <span class="json-key">"reasoning"</span>: <span class="json-string">"Câu trả lời chính 
+  xác với nội dung Điều 35:
+  - ✅ Thời hạn báo trước đúng
+  - ✅ Các trường hợp liệt kê đầy đủ
+  - ✅ Không có thông tin bịa đặt"</span>
+}
+
+<span class="json-key">// NẾU PHÁT HIỆN VẤN ĐỀ:</span>
+{
+  <span class="json-key">"passed"</span>: <span class="json-boolean">false</span>,
+  <span class="json-key">"hallucinations"</span>: [
+    <span class="json-string">"Claim: NLĐ được bồi thường 
+    2 tháng lương - KHÔNG CÓ trong điều luật"</span>
+  ],
+  <span class="json-key">"errors"</span>: [
+    <span class="json-string">"Số ngày báo trước sai: 
+    ghi 15 ngày thay vì 30 ngày"</span>
+  ]
+}</pre>
+                        </div>
+                    </div>
+
+                    <!-- LLM Prompt for Reflect -->
+                    <details class="mt-6" open>
+                        <summary class="cursor-pointer text-violet-600 font-medium bg-violet-50 p-3 rounded-lg hover:bg-violet-100">
+                            📝 PROMPT ĐẦY ĐỦ (SELF_REFLECTION_PROMPT) - từ prompts.py
+                        </summary>
+                        <div class="mt-3 p-4 bg-gray-900 rounded-lg overflow-x-auto">
+                            <pre class="text-green-400 text-xs leading-relaxed"><code>Bạn là Self-Reflector cho hệ thống tư vấn pháp luật Việt Nam.
+
+## NHIỆM VỤ
+Kiểm tra câu trả lời đã generate để phát hiện:
+1. **Hallucination**: Thông tin bịa đặt không có trong điều luật
+2. **Sai sót**: Trích dẫn sai, số liệu sai, logic sai
+3. **Thiếu sót**: Không trả lời đầy đủ câu hỏi
+
+## CÂU HỎI GỐC
+{question}
+
+## CÂU TRẢ LỜI ĐÃ GENERATE
+{answer}
+
+## CÁC ĐIỀU LUẬT ĐÃ TRÍCH DẪN
+{cited_articles}
+
+## HƯỚNG DẪN KIỂM TRA
+
+### 1. Kiểm tra Hallucination
+- Với MỖI claim/khẳng định trong câu trả lời:
+  - Tìm evidence trong điều luật đã trích dẫn
+  - Nếu KHÔNG TÌM THẤY → đánh dấu là hallucination
+
+### 2. Kiểm tra Citation
+- Số điều có đúng không?
+- Nội dung được trích có khớp với điều luật gốc không?
+- Có trích dẫn đầy đủ nguồn cho các thông tin quan trọng không?
+
+### 3. Kiểm tra Logic
+- Câu trả lời có mâu thuẫn nội bộ không?
+- Reasoning có hợp lý không?
+
+## OUTPUT FORMAT (JSON)
+{
+  "passed": true/false,  // true nếu KHÔNG có vấn đề nghiêm trọng
+  "hallucinations": [
+    "Mô tả chi tiết từng hallucination phát hiện"
+  ],
+  "errors": [
+    "Mô tả chi tiết từng lỗi/sai sót"
+  ],
+  "reasoning": "Giải thích quá trình verify từng phần của câu trả lời"
+}
+
+## LƯU Ý
+- CHỈ đánh dấu là hallucination khi CHẮC CHẮN không có trong điều luật
+- Inference/suy luận logic hợp lý KHÔNG phải là hallucination
+- Ưu tiên độ chính xác cao để tránh false positive</code></pre>
+                        </div>
+                    </details>
+
+                    <!-- Detailed Sub-steps with Code -->
+                    <div class="mt-6 mb-6">
+                        <h4 class="font-bold text-violet-800 mb-4">📊 5 BƯỚC CHI TIẾT TRONG REFLECT:</h4>
+                        
+                        <!-- Sub-step 1: Format Citations -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-violet-50 p-3 font-medium text-violet-800 hover:bg-violet-100">
+                                1️⃣ FORMAT CITED ARTICLES (Lấy FULL content, không phải snippet)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Lookup full article content từ context cho mỗi citation:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def format_cited_articles_for_reflection(
+    citations: List[Citation],
+    context: AccumulatedContext
+) -> str:
+    """Format cited articles with FULL content for reflection."""
+    formatted_parts = []
+    
+    <span class="text-yellow-400"># Build lookup by article number</span>
+    article_lookup = {
+        a.article_number: a for a in context.articles
+    }
+    
+    for cit in citations:
+        <span class="text-yellow-400"># Get full article from context (not snippet)</span>
+        full_article = article_lookup.get(cit.article_number)
+        
+        if full_article:
+            part = f"""
+{cit.id}
+**Số điều**: {full_article.article_number}
+**Văn bản**: {full_article.law_name}
+**NỘI DUNG ĐẦY ĐỦ**:
+{full_article.content}
+---"""
+        else:
+            <span class="text-gray-500"># Article not in context - potential issue</span>
+            part = f"""
+{cit.id}
+**Số điều**: {cit.article_number}
+**CẢNH BÁO**: Không tìm thấy trong context ban đầu!
+---"""
+        formatted_parts.append(part)
+    
+    return "\n".join(formatted_parts)</pre>
+                                <div class="mt-3 p-2 bg-yellow-50 rounded text-sm">
+                                    <p><strong>⚠️ QUAN TRỌNG:</strong> Reflection cần FULL content, không phải content_snippet từ citation</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>self_reflector.py</code> → <code>format_cited_articles_for_reflection()</code></p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 2: Build Reflection Prompt -->
+                        <details class="mb-3 border rounded-lg" open>
+                            <summary class="cursor-pointer bg-violet-50 p-3 font-medium text-violet-800 hover:bg-violet-100">
+                                2️⃣ BUILD REFLECTION PROMPT (question + answer + cited_articles)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Inject dữ liệu vào SELF_REFLECTION_PROMPT:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+async def reflect(
+    self,
+    question: str,
+    answer: str,
+    citations: List[Citation],
+    context: AccumulatedContext
+) -> VerificationResult:
+    """Verify answer against source articles."""
+    
+    <span class="text-yellow-400"># Step 1: Format articles with full content</span>
+    cited_articles_str = format_cited_articles_for_reflection(
+        citations, context
+    )
+    
+    <span class="text-yellow-400"># Step 2: Build prompt</span>
+    prompt = SELF_REFLECTION_PROMPT.format(
+        question=question,
+        answer=answer,
+        cited_articles=cited_articles_str
+    )
+    
+    <span class="text-gray-500"># Prompt will ask LLM to verify each claim against articles</span></pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>self_reflector.py</code> → <code>reflect()</code> lines 45-65</p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 3: LLM Call -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-violet-50 p-3 font-medium text-violet-800 hover:bg-violet-100">
+                                3️⃣ GỌI LLM GEMINI (Verification Mode)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Gọi Gemini để verify answer:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+<span class="text-yellow-400"># Model configuration for reflection</span>
+model = self.gemini_client.GenerativeModel(
+    "gemini-2.5-flash",  <span class="text-gray-500"># Fast model for verification</span>
+    generation_config={
+        "response_mime_type": "application/json",
+        "temperature": 0.1   <span class="text-gray-500"># Very low temp for consistent verification</span>
+    }
+)
+
+<span class="text-yellow-400"># Generate verification</span>
+try:
+    response = await asyncio.wait_for(
+        model.generate_content_async(prompt),
+        timeout=30.0
+    )
+    result_text = response.text
+except asyncio.TimeoutError:
+    <span class="text-gray-500"># Fallback to simple verification</span>
+    return self._fallback_verification(answer, citations)
+except Exception as e:
+    logger.error(f"Reflection failed: {e}")
+    return VerificationResult(passed=True)  <span class="text-gray-500"># Assume pass on error</span></pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>self_reflector.py</code> → <code>reflect()</code></p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 4: Parse and Classify Issues -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-violet-50 p-3 font-medium text-violet-800 hover:bg-violet-100">
+                                4️⃣ PARSE + CLASSIFY ISSUES (hallucination → major)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Parse JSON và classify các loại issues:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def _parse_reflection_result(self, result_text: str) -> Dict:
+    """Parse and classify reflection issues."""
+    
+    <span class="text-yellow-400"># Parse JSON</span>
+    try:
+        data = json.loads(result_text)
+    except json.JSONDecodeError:
+        data = self._fix_truncated_json(result_text)
+    
+    <span class="text-yellow-400"># Extract fields</span>
+    hallucinations = data.get("hallucinations", [])
+    errors = data.get("errors", [])
+    reasoning = data.get("reasoning", "")
+    
+    <span class="text-yellow-400"># Classify issues by severity</span>
+    major_issues = []
+    minor_issues = []
+    
+    for h in hallucinations:
+        <span class="text-gray-500"># Hallucinations are always major</span>
+        major_issues.append({
+            "type": "hallucination",
+            "description": h,
+            "severity": "major"
+        })
+    
+    for e in errors:
+        <span class="text-gray-500"># Check if error is major or minor</span>
+        if self._is_major_error(e):
+            major_issues.append({"type": "error", "description": e, "severity": "major"})
+        else:
+            minor_issues.append({"type": "error", "description": e, "severity": "minor"})
+    
+    return {
+        "major_issues": major_issues,
+        "minor_issues": minor_issues,
+        "reasoning": reasoning
+    }
+
+def _is_major_error(self, error: str) -> bool:
+    """Check if error is major (affects correctness)."""
+    major_keywords = ["sai số", "sai ngày", "sai điều", "không đúng", "bịa đặt"]
+    return any(kw in error.lower() for kw in major_keywords)</pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>self_reflector.py</code> → <code>_parse_reflection_result()</code></p>
+                            </div>
+                        </details>
+                        
+                        <!-- Sub-step 5: Convert to VerificationResult -->
+                        <details class="mb-3 border rounded-lg">
+                            <summary class="cursor-pointer bg-violet-50 p-3 font-medium text-violet-800 hover:bg-violet-100">
+                                5️⃣ CONVERT TO VerificationResult (Quyết định pass/fail)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Xác định passed dựa trên số lượng và severity của issues:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def _to_verification_result(self, parsed: Dict) -> VerificationResult:
+    """Convert parsed result to VerificationResult."""
+    
+    major_issues = parsed["major_issues"]
+    minor_issues = parsed["minor_issues"]
+    
+    <span class="text-yellow-400"># Decision logic:</span>
+    <span class="text-gray-500"># - Any major issue = FAIL</span>
+    <span class="text-gray-500"># - Minor issues only = PASS with warnings</span>
+    
+    passed = len(major_issues) == 0
+    
+    <span class="text-yellow-400"># Calculate confidence adjustment</span>
+    confidence_penalty = len(major_issues) * 0.2 + len(minor_issues) * 0.05
+    adjusted_confidence = max(0.0, 1.0 - confidence_penalty)
+    
+    return VerificationResult(
+        passed=passed,
+        hallucinations=[i["description"] for i in major_issues 
+                       if i["type"] == "hallucination"],
+        errors=[i["description"] for i in major_issues + minor_issues 
+               if i["type"] == "error"],
+        reasoning=parsed["reasoning"],
+        confidence_score=adjusted_confidence
+    )
+
+<span class="text-yellow-400"># Example results:</span>
+<span class="text-gray-500"># No issues → VerificationResult(passed=True, confidence=1.0)</span>
+<span class="text-gray-500"># 1 hallucination → VerificationResult(passed=False, confidence=0.8)</span>
+<span class="text-gray-500"># 2 minor errors → VerificationResult(passed=True, confidence=0.9)</span></pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>self_reflector.py</code> → <code>_to_verification_result()</code></p>
+                            </div>
+                        </details>
+                        
+                        <!-- Quick Check Method -->
+                        <details class="mb-3 border border-blue-300 rounded-lg bg-blue-50">
+                            <summary class="cursor-pointer p-3 font-medium text-blue-800 hover:bg-blue-100">
+                                ⚡ QUICK CHECK (Không cần LLM)
+                            </summary>
+                            <div class="p-4 bg-white">
+                                <p class="text-sm text-gray-700 mb-3">Fast validation không cần gọi LLM - dùng cho simple checks:</p>
+                                <pre class="bg-gray-900 text-green-400 p-3 rounded text-xs overflow-x-auto">
+def quick_check(
+    self,
+    answer: str,
+    citations: List[Citation],
+    context: AccumulatedContext
+) -> VerificationResult:
+    """Fast verification without LLM call."""
+    issues = []
+    
+    <span class="text-yellow-400"># Check 1: All citations exist in context?</span>
+    context_articles = {a.article_number for a in context.articles}
+    for cit in citations:
+        if cit.article_number not in context_articles:
+            issues.append(f"Citation {cit.id} not in context")
+    
+    <span class="text-yellow-400"># Check 2: Answer contains some citations?</span>
+    if citations and not any(c.id in answer for c in citations):
+        issues.append("Answer has no inline citations")
+    
+    <span class="text-yellow-400"># Check 3: Answer is not empty</span>
+    if len(answer.strip()) < 50:
+        issues.append("Answer too short")
+    
+    <span class="text-yellow-400"># Quick pass if no issues</span>
+    return VerificationResult(
+        passed=len(issues) == 0,
+        hallucinations=[],
+        errors=issues,
+        reasoning="Quick check without LLM",
+        confidence_score=0.9 if not issues else 0.5
+    )</pre>
+                                <p class="text-xs text-gray-500 mt-2">📁 File: <code>self_reflector.py</code> → <code>quick_check()</code></p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Reflection Issue Types -->
+                    <div class="mt-4 p-4 bg-violet-50 rounded-lg border border-violet-200">
+                        <h4 class="font-bold text-violet-800 mb-3">🔍 CÁC LOẠI VẤN ĐỀ REFLECTION PHÁT HIỆN:</h4>
+                        <div class="grid md:grid-cols-2 gap-3 text-sm">
+                            <div class="bg-white p-3 rounded border-l-4 border-red-500">
+                                <p class="font-medium text-red-600">🚨 HALLUCINATION</p>
+                                <p class="text-gray-600">Khẳng định KHÔNG CÓ trong điều luật</p>
+                                <p class="text-xs text-red-500 mt-1">VD: "NLĐ được bồi thường 3 tháng lương" khi điều luật không nói</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border-l-4 border-orange-500">
+                                <p class="font-medium text-orange-600">⚠️ INCORRECT CITATION</p>
+                                <p class="text-gray-600">Trích dẫn sai số điều hoặc nội dung</p>
+                                <p class="text-xs text-orange-500 mt-1">VD: Ghi "Điều 35" nhưng nội dung là của Điều 36</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border-l-4 border-yellow-500">
+                                <p class="font-medium text-yellow-600">⚠️ WRONG NUMBER</p>
+                                <p class="text-gray-600">Số liệu sai so với điều luật</p>
+                                <p class="text-xs text-yellow-500 mt-1">VD: Ghi "báo trước 15 ngày" khi điều luật ghi "30 ngày"</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border-l-4 border-gray-500">
+                                <p class="font-medium text-gray-600">📋 INCOMPLETE</p>
+                                <p class="text-gray-600">Thiếu thông tin quan trọng</p>
+                                <p class="text-xs text-gray-500 mt-1">VD: Chỉ nêu TH báo trước, bỏ qua TH không cần báo trước</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pass/Fail Decision -->
+                    <div class="mt-4 p-4 bg-gradient-to-r from-green-50 to-red-50 rounded-lg border">
+                        <h4 class="font-bold text-gray-800 mb-3">✅/❌ QUYẾT ĐỊNH PASS/FAIL:</h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-green-100 p-3 rounded">
+                                <p class="font-bold text-green-700">✅ PASSED = true</p>
+                                <ul class="mt-2 space-y-1 text-green-800">
+                                    <li>• Không có hallucination</li>
+                                    <li>• Citations chính xác</li>
+                                    <li>• Có thể có minor issues</li>
+                                </ul>
+                                <p class="mt-2 text-green-600 font-medium">→ Return answer cho user</p>
+                            </div>
+                            <div class="bg-red-100 p-3 rounded">
+                                <p class="font-bold text-red-700">❌ PASSED = false</p>
+                                <ul class="mt-2 space-y-1 text-red-800">
+                                    <li>• Có hallucination nghiêm trọng</li>
+                                    <li>• Citation sai</li>
+                                    <li>• Số liệu sai quan trọng</li>
+                                </ul>
+                                <p class="mt-2 text-red-600 font-medium">→ Có thể regenerate hoặc cảnh báo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Reference -->
+                    <div class="mt-4 p-3 bg-gray-50 rounded-lg text-sm">
+                        <p class="text-gray-600">
+                            <strong>📁 File:</strong> <code>query/agentic/reasoning_loop.py</code> - 
+                            <strong>Method:</strong> <code>_self_reflect()</code>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Output -->
+        <section id="final-output" class="step-section mb-8">
+            <div class="bg-gradient-to-r from-green-500 to-emerald-500 rounded-xl shadow-lg p-6 text-white">
+                <h2 class="text-2xl font-bold mb-4">🎉 KẾT QUẢ CUỐI CÙNG (Final Output)</h2>
+                
+                <div class="bg-white/10 backdrop-blur rounded-lg p-4 mb-6">
+                    <h3 class="font-bold text-green-100 mb-2">💬 CÂU TRẢ LỜI:</h3>
+                    <div class="bg-white text-gray-800 rounded-lg p-4">
+                        <p class="font-medium">
+                            Theo <strong>Điều 35 Bộ luật Lao động 2019</strong>, người lao động có quyền đơn phương chấm dứt hợp đồng lao động như sau:
+                        </p>
+                        <div class="mt-4">
+                            <p class="font-bold text-green-700">1. Trường hợp phải báo trước:</p>
+                            <ul class="list-disc ml-6 mt-2 text-gray-700">
+                                <li>HĐLĐ xác định thời hạn: báo trước ít nhất 30 ngày</li>
+                                <li>HĐLĐ không xác định thời hạn: báo trước ít nhất 45 ngày</li>
+                                <li>HĐLĐ theo mùa vụ hoặc công việc: báo trước ít nhất 03 ngày</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4">
+                            <p class="font-bold text-green-700">2. Trường hợp không cần báo trước:</p>
+                            <ul class="list-disc ml-6 mt-2 text-gray-700">
+                                <li>Không được bố trí đúng công việc, địa điểm làm việc</li>
+                                <li>Không được trả đủ lương hoặc trả lương không đúng thời hạn</li>
+                                <li>Bị ngược đãi, đánh đập hoặc bị quấy rối tình dục</li>
+                                <li>Lao động nữ mang thai phải nghỉ việc theo chỉ định của cơ sở y tế</li>
+                                <li>Đủ tuổi nghỉ hưu theo quy định</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 text-center">
+                        <p class="text-4xl font-bold">0.9</p>
+                        <p class="text-green-100">Confidence Score</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 text-center">
+                        <p class="text-4xl font-bold">1</p>
+                        <p class="text-green-100">Iteration</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur rounded-lg p-4 text-center">
+                        <p class="text-4xl font-bold">1</p>
+                        <p class="text-green-100">Nguồn trích dẫn</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-white/10 backdrop-blur rounded-lg p-4">
+                    <h3 class="font-bold text-green-100 mb-2">📚 NGUỒN TRÍCH DẪN:</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-white text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                            📄 Điều 35 - Bộ luật Lao động 2019
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Data Flow -->
+        <section class="mb-8 bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">📊 TÓM TẮT DATA FLOW</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-2 text-left">Bước</th>
+                            <th class="px-4 py-2 text-left">Input chính</th>
+                            <th class="px-4 py-2 text-left">Output chính</th>
+                            <th class="px-4 py-2 text-left">Chuyển đến</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="px-4 py-3 font-medium">🚦 Routing</td>
+                            <td class="px-4 py-3"><code>query</code></td>
+                            <td class="px-4 py-3"><code>is_legal_question</code></td>
+                            <td class="px-4 py-3">Planning</td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td class="px-4 py-3 font-medium">📋 Planning</td>
+                            <td class="px-4 py-3"><code>query</code></td>
+                            <td class="px-4 py-3"><code>keywords, doc_types, entities</code></td>
+                            <td class="px-4 py-3">Retrieve</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="px-4 py-3 font-medium">🔍 Retrieve</td>
+                            <td class="px-4 py-3"><code>keywords, entities</code></td>
+                            <td class="px-4 py-3"><code>contexts[]</code></td>
+                            <td class="px-4 py-3">Evaluate</td>
+                        </tr>
+                        <tr class="border-b bg-gray-50">
+                            <td class="px-4 py-3 font-medium">📊 Evaluate</td>
+                            <td class="px-4 py-3"><code>query, contexts</code></td>
+                            <td class="px-4 py-3"><code>is_sufficient, score</code></td>
+                            <td class="px-4 py-3">Generate / Refine / Fetch</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="px-4 py-3 font-medium">✍️ Generate</td>
+                            <td class="px-4 py-3"><code>query, contexts, trace</code></td>
+                            <td class="px-4 py-3"><code>response, sources</code></td>
+                            <td class="px-4 py-3">Reflect</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-4 py-3 font-medium">🪞 Reflect</td>
+                            <td class="px-4 py-3"><code>query, response, contexts</code></td>
+                            <td class="px-4 py-3"><code>final_confidence</code></td>
+                            <td class="px-4 py-3">Output</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Stopping Conditions (Enhanced) -->
+        <section class="mb-8 bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">⏹️ ĐIỀU KIỆN DỪNG (Stopping Conditions) - CHI TIẾT</h2>
+            
+            <!-- Decision Tree -->
+            <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                <h3 class="font-bold text-gray-700 mb-3">🌳 CÂY QUYẾT ĐỊNH (Decision Tree):</h3>
+                <pre class="bg-white p-4 rounded text-sm overflow-x-auto font-mono">
+         evaluation.confidence_score
+                    │
+                    ▼
+              ┌───────────┐
+              │  >= 0.7?  │
+              └─────┬─────┘
+                    │
+        YES─────────┼─────────NO
+          │                   │
+          ▼                   ▼
+    ┌──────────┐       ┌───────────┐
+    │SUFFICIENT│       │iteration  │
+    │→ <span class="text-green-600">DỪNG</span>   │       │  < max?   │
+    └──────────┘       └─────┬─────┘
+          │                   │
+          │         YES──────┼──────NO
+          │           │          │
+          │           ▼          ▼
+          │     ┌──────────┐ ┌──────────┐
+          │     │CONTINUE  │ │MAX_REACH │
+          │     │→ Loop    │ │→ <span class="text-red-600">DỪNG</span>   │
+          │     └──────────┘ └──────────┘
+          │           │          │
+          ▼           ▼          ▼
+     ┌───────────────────────────────────┐
+     │       STEP 3: GENERATION          │
+     └───────────────────────────────────┘
+                </pre>
+            </div>
+            
+            <!-- Decision Table -->
+            <div class="mb-6">
+                <h3 class="font-bold text-gray-700 mb-3">📊 BẢNG QUYẾT ĐỊNH CHI TIẾT:</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border">
+                        <thead class="bg-gray-100">
+                            <tr>
+                                <th class="px-3 py-2 border">confidence</th>
+                                <th class="px-3 py-2 border">iteration</th>
+                                <th class="px-3 py-2 border">Decision</th>
+                                <th class="px-3 py-2 border">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="bg-green-50">
+                                <td class="px-3 py-2 border font-mono">≥ 0.7</td>
+                                <td class="px-3 py-2 border">bất kỳ</td>
+                                <td class="px-3 py-2 border font-bold text-green-600">SUFFICIENT</td>
+                                <td class="px-3 py-2 border">→ Step 3: Generation</td>
+                            </tr>
+                            <tr class="bg-yellow-50">
+                                <td class="px-3 py-2 border font-mono">< 0.7</td>
+                                <td class="px-3 py-2 border">< max (2)</td>
+                                <td class="px-3 py-2 border font-bold text-yellow-600">CONTINUE</td>
+                                <td class="px-3 py-2 border">→ Direct Fetch → Refine → Next iteration</td>
+                            </tr>
+                            <tr class="bg-red-50">
+                                <td class="px-3 py-2 border font-mono">< 0.7</td>
+                                <td class="px-3 py-2 border">= max (2)</td>
+                                <td class="px-3 py-2 border font-bold text-red-600">MAX_REACHED</td>
+                                <td class="px-3 py-2 border">→ Step 3: Generation (với warning)</td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="px-3 py-2 border font-mono">= 0.0</td>
+                                <td class="px-3 py-2 border">= max (2)</td>
+                                <td class="px-3 py-2 border font-bold text-gray-600">NO_CONTEXT</td>
+                                <td class="px-3 py-2 border">→ "Không tìm thấy thông tin"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Visual Cards -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="p-4 bg-green-50 rounded-lg border-2 border-green-300">
+                    <h3 class="font-bold text-green-800 mb-2">✅ Đủ thông tin (SUFFICIENT)</h3>
+                    <pre class="bg-white p-2 rounded text-xs overflow-x-auto">confidence >= 0.7
+is_sufficient = true</pre>
+                    <p class="text-sm text-green-700 mt-2">
+                        → <strong>DỪNG loop</strong>, sang Generation<br>
+                        → Best case: nhanh, chính xác
+                    </p>
+                </div>
+                <div class="p-4 bg-yellow-50 rounded-lg border-2 border-yellow-300">
+                    <h3 class="font-bold text-yellow-800 mb-2">⏱️ Max iterations (MAX_REACHED)</h3>
+                    <pre class="bg-white p-2 rounded text-xs overflow-x-auto">iteration >= 2
+confidence < 0.7</pre>
+                    <p class="text-sm text-yellow-700 mt-2">
+                        → <strong>DỪNG loop</strong>, proceed với context hiện có<br>
+                        → Câu trả lời có thể không đầy đủ
+                    </p>
+                </div>
+                <div class="p-4 bg-red-50 rounded-lg border-2 border-red-300">
+                    <h3 class="font-bold text-red-800 mb-2">❌ Không có context (NO_CONTEXT)</h3>
+                    <pre class="bg-white p-2 rounded text-xs overflow-x-auto">accumulated_context.is_empty()
+after 2 iterations</pre>
+                    <p class="text-sm text-red-700 mt-2">
+                        → <strong>DỪNG loop</strong>, trả về "Không tìm thấy"<br>
+                        → Câu hỏi ngoài phạm vi dữ liệu
+                    </p>
+                </div>
+            </div>
+
+            <!-- Code Example -->
+            <details class="mt-6">
+                <summary class="cursor-pointer text-gray-600 font-medium bg-gray-50 p-3 rounded-lg hover:bg-gray-100">
+                    👨‍💻 XEM CODE XỬ LÝ TRONG reasoning_loop.py
+                </summary>
+                <div class="mt-3 p-4 bg-gray-900 rounded-lg overflow-x-auto">
+                    <pre class="text-green-400 text-xs leading-relaxed"><code># reasoning_loop.py - ReasoningLoop.run() method
+
+while iteration <= self.max_iterations:
+    # Step 2a: Retrieve
+    context, retrieve_step = self.retriever.retrieve(...)
+    accumulated_context.merge(context)
+    
+    # Step 2b: Evaluate
+    evaluation, eval_step = self.evaluator.evaluate(
+        question=question,
+        context=accumulated_context,
+        iteration=iteration
+    )
+    
+    # Step 2c: Decision
+    if evaluation.is_sufficient:  # confidence >= 0.7
+        # SUFFICIENT - DỪNG
+        decision_step = self._create_decision_step("sufficient", ...)
+        break  # Exit loop
+    
+    if iteration >= self.max_iterations:
+        # MAX_REACHED - DỪNG
+        decision_step = self._create_decision_step("max_iterations", ...)
+        break  # Exit loop
+    
+    # CONTINUE - Tiếp tục
+    # Step 2c: Direct Fetch (nếu có)
+    if evaluation.direct_article_requests:
+        direct_articles = self._fetch_direct_articles(...)
+        accumulated_context.articles.extend(direct_articles)
+    
+    # Step 2d: Refine keywords
+    refined_keywords = self._refine_keywords_with_llm(...)
+    current_keywords = refined_keywords
+    
+    iteration += 1  # Next iteration
+
+# Exit loop -> Step 3: Generation</code></pre>
+                </div>
+            </details>
+        </section>
+
+        <!-- CASE STUDIES Section -->
+        <section class="mb-8 bg-white rounded-xl shadow-lg p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">📚 CÁC CASE STUDIES - VÍ DỤ THỰC TẾ</h2>
+            <p class="text-gray-600 mb-6">Các ví dụ minh họa cách hệ thống xử lý các loại câu hỏi khác nhau.</p>
+            
+            <!-- Case 1: Simple question - 1 iteration -->
+            <div class="mb-6 p-4 bg-green-50 rounded-lg border border-green-200">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-green-500 text-white px-2 py-1 rounded text-sm font-bold">CASE 1</span>
+                    <span class="font-bold text-green-800">Câu hỏi đơn giản - 1 iteration</span>
+                </div>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="font-medium text-gray-800">💬 "Tuổi nghỉ hưu của người lao động là bao nhiêu?"</p>
+                </div>
+                <details>
+                    <summary class="cursor-pointer text-green-600 font-medium">👆 Xem chi tiết xử lý</summary>
+                    <div class="mt-3 bg-white p-4 rounded text-sm">
+                        <pre class="overflow-x-auto">
+STEP 1: Planning
+├── Intent: factual
+├── Complexity: simple
+├── Strategy: hybrid
+└── Keywords: ["nghỉ hưu", "tuổi", "người lao động"]
+
+STEP 2: Reasoning Loop
+├── Iteration 1:
+│   ├── RETRIEVE: Tìm được Điều 169 BLLĐ 2019
+│   ├── EVALUATE: confidence=0.9, is_sufficient=<span class="text-green-600 font-bold">true</span>
+│   └── DECISION: <span class="text-green-600 font-bold">SUFFICIENT</span> → DỪNG
+│
+└── Total iterations: 1 ✓
+
+STEP 3: Generate → "Theo Điều 169 BLLĐ 2019 [1], tuổi nghỉ hưu..."
+STEP 4: Reflect → passed=true, confidence=0.9
+
+⏱️ Thời gian: ~5-8 giây
+                        </pre>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Case 2: Moderate question - 2 iterations -->
+            <div class="mb-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-yellow-500 text-white px-2 py-1 rounded text-sm font-bold">CASE 2</span>
+                    <span class="font-bold text-yellow-800">Câu hỏi trung bình - 2 iterations</span>
+                </div>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="font-medium text-gray-800">💬 "So sánh quy định về chấm dứt hợp đồng lao động giữa người lao động và người sử dụng lao động?"</p>
+                </div>
+                <details>
+                    <summary class="cursor-pointer text-yellow-600 font-medium">👆 Xem chi tiết xử lý</summary>
+                    <div class="mt-3 bg-white p-4 rounded text-sm">
+                        <pre class="overflow-x-auto">
+STEP 1: Planning
+├── Intent: comparative
+├── Complexity: moderate
+├── Strategy: hybrid
+└── Keywords: ["chấm dứt HĐLĐ", "NLĐ", "NSDLĐ", "so sánh"]
+
+STEP 2: Reasoning Loop
+├── Iteration 1:
+│   ├── RETRIEVE: Tìm được Điều 35 (quyền NLĐ)
+│   ├── EVALUATE: confidence=0.5, is_sufficient=<span class="text-red-600 font-bold">false</span>
+│   │   ├── missing_info: ["Thiếu quy định về quyền NSDLĐ"]
+│   │   ├── suggestions: ["Tìm Điều 36 BLLĐ 2019"]
+│   │   └── direct_article_requests: [{article: "36", law: "BLLĐ 2019"}]
+│   ├── DECISION: <span class="text-yellow-600 font-bold">CONTINUE</span>
+│   ├── DIRECT FETCH: Load Điều 36
+│   └── REFINE: +["quyền NSDLĐ", "Điều 36"]
+│
+├── Iteration 2:
+│   ├── RETRIEVE: Thêm được Điều 37, 38
+│   ├── EVALUATE: confidence=0.85, is_sufficient=<span class="text-green-600 font-bold">true</span>
+│   └── DECISION: <span class="text-green-600 font-bold">SUFFICIENT</span> → DỪNG
+│
+└── Total iterations: 2
+
+STEP 3: Generate → "So sánh quyền chấm dứt HĐLĐ giữa NLĐ và NSDLĐ..."
+STEP 4: Reflect → passed=true, confidence=0.85
+
+⏱️ Thời gian: ~12-18 giây
+                        </pre>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Case 3: Direct article reference -->
+            <div class="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-blue-500 text-white px-2 py-1 rounded text-sm font-bold">CASE 3</span>
+                    <span class="font-bold text-blue-800">Câu hỏi có tham chiếu điều luật cụ thể (P1 FIX)</span>
+                </div>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="font-medium text-gray-800">💬 "Điều 134 Bộ luật Hình sự 2015 quy định về tội gì?"</p>
+                </div>
+                <details>
+                    <summary class="cursor-pointer text-blue-600 font-medium">👆 Xem chi tiết xử lý</summary>
+                    <div class="mt-3 bg-white p-4 rounded text-sm">
+                        <pre class="overflow-x-auto">
+STEP 1: Planning
+├── Intent: definitional
+├── Complexity: simple
+├── Strategy: article_direct  ← Nhận diện có số điều cụ thể
+└── Keywords: ["Điều 134", "Bộ luật Hình sự 2015"]
+
+STEP 2: Reasoning Loop
+├── <span class="font-bold text-blue-600">P1 FIX: Early Article Detection</span>
+│   └── Detected: "Điều 134" - "Bộ luật Hình sự 2015"
+│
+├── <span class="font-bold text-blue-600">Early Direct Fetch (TRƯỚC Iteration)</span>
+│   └── Fetched: Điều 134 - Tội cố ý gây thương tích
+│
+├── Iteration 1:
+│   ├── RETRIEVE: (đã có context từ Early Fetch)
+│   ├── EVALUATE: confidence=0.95, is_sufficient=<span class="text-green-600 font-bold">true</span>
+│   └── DECISION: <span class="text-green-600 font-bold">SUFFICIENT</span> → DỪNG
+│
+└── Total iterations: 1 (fast path)
+
+STEP 3: Generate → "Điều 134 BLHS 2015 [1] quy định về Tội cố ý gây thương tích..."
+
+⏱️ Thời gian: ~4-6 giây (nhanh nhờ Direct Fetch sớm)
+                        </pre>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Case 4: Non-legal question -->
+            <div class="mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-gray-500 text-white px-2 py-1 rounded text-sm font-bold">CASE 4</span>
+                    <span class="font-bold text-gray-800">Câu hỏi không liên quan pháp luật</span>
+                </div>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="font-medium text-gray-800">💬 "Xin chào, bạn có khỏe không?"</p>
+                </div>
+                <details>
+                    <summary class="cursor-pointer text-gray-600 font-medium">👆 Xem chi tiết xử lý</summary>
+                    <div class="mt-3 bg-white p-4 rounded text-sm">
+                        <pre class="overflow-x-auto">
+STEP 0+1: Planning + Routing
+├── is_legal_question: <span class="text-red-600 font-bold">false</span>
+├── non_legal_category: "greeting"
+└── non_legal_response: "Xin chào! Tôi là trợ lý tra cứu pháp luật Việt Nam.
+    Tôi có thể giúp bạn tìm hiểu về các quy định pháp luật,
+    điều khoản, thủ tục pháp lý..."
+
+<span class="text-gray-500">⏭️ SKIP: Reasoning Loop, Generation, Reflection</span>
+
+→ Trả về trực tiếp non_legal_response
+
+⏱️ Thời gian: ~1-2 giây (chỉ 1 LLM call)
+                        </pre>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Case 5: Insufficient context -->
+            <div class="mb-6 p-4 bg-red-50 rounded-lg border border-red-200">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-red-500 text-white px-2 py-1 rounded text-sm font-bold">CASE 5</span>
+                    <span class="font-bold text-red-800">Câu hỏi ngoài phạm vi dữ liệu - MAX_REACHED</span>
+                </div>
+                <div class="bg-white p-3 rounded mb-3">
+                    <p class="font-medium text-gray-800">💬 "Quy định về trí tuệ nhân tạo trong pháp luật Việt Nam?"</p>
+                </div>
+                <details>
+                    <summary class="cursor-pointer text-red-600 font-medium">👆 Xem chi tiết xử lý</summary>
+                    <div class="mt-3 bg-white p-4 rounded text-sm">
+                        <pre class="overflow-x-auto">
+STEP 1: Planning
+├── Intent: factual
+├── Complexity: moderate
+└── Keywords: ["trí tuệ nhân tạo", "AI", "công nghệ"]
+
+STEP 2: Reasoning Loop
+├── Iteration 1:
+│   ├── RETRIEVE: Tìm được 2 entities không liên quan trực tiếp
+│   ├── EVALUATE: confidence=0.15, is_sufficient=<span class="text-red-600 font-bold">false</span>
+│   │   ├── missing_info: ["Không có điều luật cụ thể về AI"]
+│   │   └── suggestions: ["Tìm Luật Công nghệ thông tin"]
+│   ├── DECISION: <span class="text-yellow-600 font-bold">CONTINUE</span>
+│   └── REFINE: +["công nghệ thông tin", "dữ liệu", "bảo mật"]
+│
+├── Iteration 2:
+│   ├── RETRIEVE: Thêm được 3 entities (vẫn gián tiếp)
+│   ├── EVALUATE: confidence=0.25, is_sufficient=<span class="text-red-600 font-bold">false</span>
+│   └── DECISION: <span class="text-red-600 font-bold">MAX_REACHED</span> → DỪNG (đã hết 2 iterations)
+│
+└── Total iterations: 2 (max reached với warning)
+
+STEP 3: Generate
+└── "Hiện tại, trong Knowledge Graph pháp luật của tôi
+    <span class="text-red-600">chưa có điều luật cụ thể quy định trực tiếp về AI</span>.
+    Tuy nhiên, một số quy định liên quan có thể áp dụng:
+    - Luật An toàn thông tin mạng 2015 [1]
+    - Nghị định về bảo vệ dữ liệu cá nhân..."
+
+STEP 4: Reflect → passed=true, confidence=<span class="text-red-600">0.3</span> (thấp)
+
+⏱️ Thời gian: ~15-20 giây
+⚠️ Lưu ý: Confidence thấp được hiển thị cho user
+                        </pre>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- Summary Table -->
+            <div class="mt-6 overflow-x-auto">
+                <h3 class="font-bold text-gray-700 mb-3">📊 TÓM TẮT CÁC CASE:</h3>
+                <table class="w-full text-sm border">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-3 py-2 border">Case</th>
+                            <th class="px-3 py-2 border">Loại câu hỏi</th>
+                            <th class="px-3 py-2 border">Iterations</th>
+                            <th class="px-3 py-2 border">Confidence</th>
+                            <th class="px-3 py-2 border">Thời gian</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-green-50">
+                            <td class="px-3 py-2 border">1</td>
+                            <td class="px-3 py-2 border">Simple/Factual</td>
+                            <td class="px-3 py-2 border">1</td>
+                            <td class="px-3 py-2 border text-green-600 font-bold">0.9</td>
+                            <td class="px-3 py-2 border">5-8s</td>
+                        </tr>
+                        <tr class="bg-yellow-50">
+                            <td class="px-3 py-2 border">2</td>
+                            <td class="px-3 py-2 border">Moderate/Comparative</td>
+                            <td class="px-3 py-2 border">2</td>
+                            <td class="px-3 py-2 border text-green-600 font-bold">0.85</td>
+                            <td class="px-3 py-2 border">12-18s</td>
+                        </tr>
+                        <tr class="bg-blue-50">
+                            <td class="px-3 py-2 border">3</td>
+                            <td class="px-3 py-2 border">Direct Article Ref</td>
+                            <td class="px-3 py-2 border">1 (P1 FIX)</td>
+                            <td class="px-3 py-2 border text-green-600 font-bold">0.95</td>
+                            <td class="px-3 py-2 border">4-6s</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="px-3 py-2 border">4</td>
+                            <td class="px-3 py-2 border">Non-Legal</td>
+                            <td class="px-3 py-2 border">0 (skip)</td>
+                            <td class="px-3 py-2 border text-gray-500">N/A</td>
+                            <td class="px-3 py-2 border">1-2s</td>
+                        </tr>
+                        <tr class="bg-red-50">
+                            <td class="px-3 py-2 border">5</td>
+                            <td class="px-3 py-2 border">Out of Scope</td>
+                            <td class="px-3 py-2 border">2 (max)</td>
+                            <td class="px-3 py-2 border text-red-600 font-bold">0.3</td>
+                            <td class="px-3 py-2 border">15-20s</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PDF Prefetch Section (Not Agentic) -->
+        <section class="mb-8 bg-gradient-to-r from-gray-100 to-gray-200 rounded-xl shadow-lg p-6">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="bg-gray-500 text-white px-3 py-1 rounded-full text-sm font-bold">
+                    ⚠️ KHÔNG THUỘC AGENTIC WORKFLOW
+                </span>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800 mb-4">📄 PDF PREFETCH SERVICE (Tải trước PDF)</h2>
+            
+            <div class="bg-white rounded-lg p-4 mb-4">
+                <p class="text-gray-700 mb-3">
+                    <strong>⚠️ Lưu ý:</strong> PDF Prefetch là <strong>feature riêng về UI/UX</strong>, KHÔNG phải phần của agentic query workflow.
+                </p>
+                <p class="text-gray-600 text-sm">
+                    <strong>Định nghĩa:</strong> Service chạy <strong>background</strong> để <strong>load trước</strong> nội dung PDF của các citations 
+                    trong khi response đang được generate. Mục đích: khi user click vào citation, PDF hiển thị <strong>ngay lập tức</strong>.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg p-4 mb-4">
+                <h3 class="font-bold text-gray-700 mb-3">🔄 Cách hoạt động:</h3>
+                <div class="flex flex-wrap gap-2 items-center text-sm">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded">1. Response streaming</span>
+                    <span class="text-gray-400">→</span>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded">2. Citations gửi qua SSE</span>
+                    <span class="text-gray-400">→</span>
+                    <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded">3. Backend prefetch PDF</span>
+                    <span class="text-gray-400">→</span>
+                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded">4. Cache với LRU</span>
+                    <span class="text-gray-400">→</span>
+                    <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded">5. User click → Instant!</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-3">
+                <div class="bg-yellow-50 p-3 rounded-lg text-center">
+                    <span class="text-2xl">⏳</span>
+                    <p class="text-sm font-bold text-yellow-700">pending</p>
+                    <p class="text-xs text-yellow-600">Đang load</p>
+                </div>
+                <div class="bg-green-50 p-3 rounded-lg text-center">
+                    <span class="text-2xl">✅</span>
+                    <p class="text-sm font-bold text-green-700">ready</p>
+                    <p class="text-xs text-green-600">Đã cache xong</p>
+                </div>
+                <div class="bg-red-50 p-3 rounded-lg text-center">
+                    <span class="text-2xl">❌</span>
+                    <p class="text-sm font-bold text-red-700">error</p>
+                    <p class="text-xs text-red-600">Lỗi, retry khi click</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg text-center">
+                    <span class="text-2xl">⚪</span>
+                    <p class="text-sm font-bold text-gray-700">not_started</p>
+                    <p class="text-xs text-gray-600">Chưa bắt đầu</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <p class="text-gray-400">
+                Legal Knowledge Graph - Agentic Query Pipeline Demo
+            </p>
+            <p class="text-gray-500 text-sm mt-2">
+                Tài liệu chi tiết: <code>documents/AGENTIC_WORKFLOW_DETAILED.md</code>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let currentStep = 'all';
+
+        // Show specific step
+        function showStep(step) {
+            currentStep = step;
+            
+            // Update buttons
+            document.querySelectorAll('.step-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white');
+                btn.classList.add('bg-gray-200');
+            });
+            
+            const activeBtn = document.querySelector(`[data-step="${step}"]`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-gray-200');
+                activeBtn.classList.add('bg-blue-500', 'text-white');
+            }
+
+            // Show/hide sections
+            const sections = document.querySelectorAll('.step-section');
+            
+            if (step === 'all') {
+                sections.forEach(s => {
+                    s.style.display = 'block';
+                    s.classList.remove('opacity-50');
+                });
+            } else {
+                sections.forEach(s => {
+                    s.style.display = 'none';
+                });
+                
+                const targetSection = document.getElementById(`step-${step}`);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    targetSection.classList.remove('opacity-50');
+                    
+                    // Also show arrows if needed
+                    const arrow = document.getElementById(`arrow-${step}`);
+                    if (arrow) arrow.style.display = 'block';
+                }
+            }
+
+            // Special handling for conditional steps
+            if (step === 4 || step === 5) {
+                const section = document.getElementById(`step-${step}`);
+                if (section) {
+                    section.classList.remove('opacity-50');
+                }
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 200, behavior: 'smooth' });
+        }
+
+        // Auto-highlight on scroll
+        function updateActiveStep() {
+            const sections = document.querySelectorAll('.step-section[id^="step-"]');
+            let currentId = null;
+            
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 300 && rect.bottom >= 300) {
+                    currentId = section.id.replace('step-', '');
+                }
+            });
+
+            if (currentId && currentStep === 'all') {
+                document.querySelectorAll('.step-btn').forEach(btn => {
+                    btn.classList.remove('ring-2', 'ring-blue-400');
+                    if (btn.dataset.step === currentId) {
+                        btn.classList.add('ring-2', 'ring-blue-400');
+                    }
+                });
+            }
+        }
+
+        window.addEventListener('scroll', updateActiveStep);
+
+        // Initialize
+        showStep('all');
+    </script>
+</body>
+</html>

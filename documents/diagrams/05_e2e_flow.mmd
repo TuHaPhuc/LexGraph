@@ -1,0 +1,56 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'fontSize': '16px'}}}%%
+flowchart LR
+    subgraph E2E["END-TO-END DATA FLOW"]
+        direction LR
+        
+        subgraph INGEST["INGESTION"]
+            PDF[("PDF")]
+            OCR["OCR"]
+            JSON[("JSON")]
+        end
+        
+        subgraph EXTRACT["EXTRACTION"]
+            PIPELINE["Pipeline"]
+            GEMINI_EXT["Gemini 1.5"]
+            ENTITIES[/"Entities"/]
+        end
+        
+        subgraph STORE["STORAGE"]
+            NEO4J[("Neo4j")]
+            CHROMA[("ChromaDB")]
+            CACHE[("Cache")]
+        end
+        
+        subgraph QUERY["QUERY"]
+            USER[("User")]
+            PLANNER["Plan"]
+            LOOP["Reason"]
+            GEN["Generate"]
+            REFLECT["Reflect"]
+        end
+        
+        ANSWER[("Answer")]
+        
+        PDF --> OCR
+        OCR --> JSON
+        JSON --> PIPELINE
+        PIPELINE --> GEMINI_EXT
+        GEMINI_EXT --> ENTITIES
+        ENTITIES --> NEO4J
+        ENTITIES --> CHROMA
+        NEO4J --> CACHE
+        
+        USER --> PLANNER
+        PLANNER --> LOOP
+        CACHE --> LOOP
+        NEO4J --> LOOP
+        JSON --> LOOP
+        LOOP --> GEN
+        GEN --> REFLECT
+        REFLECT --> ANSWER
+    end
+    
+    style INGEST fill:#e3f2fd,stroke:#1565c0
+    style EXTRACT fill:#fff3e0,stroke:#e65100
+    style STORE fill:#e8f5e9,stroke:#2e7d32
+    style QUERY fill:#fce4ec,stroke:#c2185b

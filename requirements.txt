@@ -1,0 +1,121 @@
+# Legal Knowledge Graph Extraction - Requirements
+# ==============================================
+# Cài đặt: pip install -r requirements.txt
+
+# ====================
+# Core Dependencies
+# ====================
+
+# Google Gemini API (legacy)
+google-generativeai>=0.4.0
+# Google Gemini API (new - for Gemini 3 models with streaming/thinking)
+google-genai>=1.0.0
+
+# google cloud platform 
+google-cloud-aiplatform
+
+# Lưu bucket storage 
+google-cloud-storage
+
+# Graph Libraries
+networkx>=3.0
+
+# Neo4j (optional - for production deployment)
+neo4j>=5.0
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# Progress Bar
+tqdm>=4.65.0
+
+# Visualization
+matplotlib>=3.7.0
+pyvis>=0.3.2
+streamlit>=1.28.0  # Optional for interactive UI
+
+# ====================
+# Vector Database & Embeddings
+# ====================
+
+# ChromaDB Cloud for vector storage
+chromadb>=0.4.24
+
+
+openai>=1.0.0  # For OpenAI embeddings (optional)
+
+# Numpy for vector operations
+numpy>=1.24.0
+
+# Scipy for additional vector operations
+scipy>=1.10.0
+
+# ====================
+# Text Processing
+# ====================
+
+# Vietnamese text processing (optional)
+# underthesea>=6.0.0  # Uncomment if needed for advanced NLP
+
+# Tokenization (for summarization)
+tiktoken>=0.5.0  # OpenAI tokenizer
+
+# ====================
+# Visualization
+# ====================
+
+# Graph Visualization (optional)
+matplotlib>=3.7.0
+pyvis>=0.3.0
+
+# ====================
+# Data Processing
+# ====================
+
+# JSON handling (built-in, but schema validation)
+# jsonschema>=4.0.0
+
+# ====================
+# Development
+# ====================
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Code Quality
+# black>=23.0.0
+# isort>=5.12.0
+# flake8>=6.0.0
+
+# Type Checking
+# mypy>=1.0.0
+
+# ====================
+# Optional (uncomment if needed)
+# ====================
+
+# For async operations
+# aiohttp>=3.8.0
+# asyncio>=3.4.3
+
+# For rate limiting
+# ratelimit>=2.2.1
+
+# For caching
+# diskcache>=5.6.0
+
+# For data validation
+# pydantic>=2.0.0
+
+uvicorn 
+fastapi
+pypdf
+
+# Authentication
+pyjwt>=2.8.0
+
+# Ollama local LLM
+ollama>=0.4.0
+
+python-multipart

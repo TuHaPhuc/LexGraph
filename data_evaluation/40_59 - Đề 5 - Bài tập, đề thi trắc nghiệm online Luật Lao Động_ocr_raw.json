@@ -1,0 +1,327 @@
+[
+  {
+    "question_number": 1,
+    "law_subject": "Luật Lao Động",
+    "question": "Trong trường hợp nào sau đây, người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng lao động với người lao động?",
+    "options": {
+      "A": "Người lao động thường xuyên đi muộn về sớm.",
+      "B": "Người lao động tự ý bỏ việc 3 ngày cộng dồn trong vòng 30 ngày.",
+      "C": "Người lao động không hoàn thành công việc theo đánh giá chủ quan của người sử dụng lao động.",
+      "D": "Người lao động có hành vi quấy rối đồng nghiệp."
+    },
+    "correct_answer": "B",
+    "explanation": "Theo Điều 36 Bộ luật Lao động 2019, người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động nếu người lao động tự ý bỏ việc 05 ngày làm việc cộng dồn trong thời hạn 30 ngày hoặc 20 ngày làm việc cộng dồn trong thời hạn 365 ngày kể từ ngày đầu tiên tự ý bỏ việc mà không có lý do chính đáng; kết luận, người sử dụng lao động được quyền đơn phương chấm dứt hợp đồng lao động với người lao động khi người lao động tự ý bỏ việc 3 ngày cộng dồn trong vòng 30 ngày (nếu không có lý do chính đáng và đủ số ngày quy định)."
+  },
+  {
+    "question_number": 2,
+    "law_subject": "Luật Lao Động",
+    "question": "Trong trường hợp nào sau đây, người sử dụng lao động không được sử dụng lao động chưa thành niên?",
+    "options": {
+      "A": "Làm việc trong môi trường văn phòng.",
+      "B": "Làm công việc nhẹ, không độc hại.",
+      "C": "Làm công việc có hại cho sức khỏe, nguy hiểm hoặc tiếp xúc với chất độc hại.",
+      "D": "Tham gia các khóa đào tạo nghề."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 147 Bộ luật Lao động 2019 quy định cấm sử dụng người lao động chưa thành niên làm các công việc nặng nhọc, độc hại, nguy hiểm hoặc công việc, nơi làm việc ảnh hưởng xấu đến nhân cách của họ; kết luận, người sử dụng lao động không được sử dụng lao động chưa thành niên làm công việc có hại cho sức khỏe, nguy hiểm hoặc tiếp xúc với chất độc hại."
+  },
+  {
+    "question_number": 3,
+    "law_subject": "Luật Lao Động",
+    "question": "Người lao động có hành vi vi phạm kỷ luật lao động nào sau đây thì bị xử lý kỷ luật sa thải?",
+    "options": {
+      "A": "Tự ý bỏ việc 03 ngày cộng đồng trong tháng mà không có lý do chính đáng.",
+      "B": "Vi phạm nội quy lao động một lần.",
+      "C": "Có hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích tại nơi làm việc.",
+      "D": "Đi làm muộn 3 lần trong một tháng."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 125 Bộ luật Lao động 2019 quy định hình thức xử lý kỷ luật sa thải được áp dụng đối với người lao động có hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích tại nơi làm việc; kết luận, người lao động có hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích tại nơi làm việc thì bị xử lý kỷ luật sa thải."
+  },
+  {
+    "question_number": 4,
+    "law_subject": "Luật Lao Động",
+    "question": "Trong trường hợp doanh nghiệp cho người lao động thôi việc do thay đổi cơ cấu, công nghệ thì doanh nghiệp có trách nhiệm gì?",
+    "options": {
+      "A": "Không có trách nhiệm gì.",
+      "B": "Chỉ cần báo trước cho người lao động.",
+      "C": "Phải trả trợ cấp mất việc làm cho người lao động.",
+      "D": "Phải bố trí công việc mới cho người lao động."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 42 Bộ luật Lao động 2019 quy định trong trường hợp thay đổi cơ cấu, công nghệ mà ảnh hưởng đến việc làm của người lao động, người sử dụng lao động có trách nhiệm trả trợ cấp mất việc làm; kết luận, doanh nghiệp phải trả trợ cấp mất việc làm cho người lao động."
+  },
+  {
+    "question_number": 5,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo Bộ luật Lao động 2019, thời giờ làm việc bình thường trong một ngày không quá bao nhiêu giờ?",
+    "options": {
+      "A": "10 giờ.",
+      "B": "9 giờ.",
+      "C": "8 giờ.",
+      "D": "12 giờ."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 105 Bộ luật Lao động 2019 quy định thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần; kết luận, thời giờ làm việc bình thường trong một ngày không quá 8 giờ."
+  },
+  {
+    "question_number": 6,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của Bộ luật Lao động 2019, người lao động làm việc vào ban đêm thì được trả thêm lương ít nhất bằng bao nhiêu so với tiền lương làm việc ban ngày?",
+    "options": {
+      "A": "20%.",
+      "B": "30%.",
+      "C": "50%.",
+      "D": "100%."
+    },
+    "correct_answer": "B",
+    "explanation": "Điều 98 Bộ luật Lao động 2019 quy định người lao động làm việc vào ban đêm thì được trả thêm ít nhất bằng 30% tiền lương tính theo đơn giá tiền lương hoặc tiền lương thực trả theo công việc của ngày làm việc bình thường; kết luận, người lao động làm việc vào ban đêm thì được trả thêm lương ít nhất bằng 30%."
+  },
+  {
+    "question_number": 7,
+    "law_subject": "Luật Lao Động",
+    "question": "Khi nào người sử dụng lao động được quyền điều chuyển người lao động làm công việc khác so với hợp đồng lao động?",
+    "options": {
+      "A": "Khi người lao động không hoàn thành nhiệm vụ.",
+      "B": "Khi người sử dụng lao động muốn thử thách người lao động.",
+      "C": "Khi gặp khó khăn đột xuất do thiên tai, dịch bệnh, hoặc vì lý do kinh doanh.",
+      "D": "Khi người lao động yêu cầu."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 29 Bộ luật Lao động 2019 quy định người sử dụng lao động có quyền tạm thời chuyển người lao động làm công việc khác so với hợp đồng lao động khi gặp khó khăn đột xuất do thiên tai, hỏa hoạn, dịch bệnh nguy hiểm, áp dụng biện pháp ngăn ngừa, khắc phục tai nạn lao động, bệnh nghề nghiệp, sự cố điện, nước hoặc do nhu cầu sản xuất, kinh doanh; kết luận, người sử dụng lao động được quyền điều chuyển người lao động khi gặp khó khăn đột xuất."
+  },
+  {
+    "question_number": 8,
+    "law_subject": "Luật Lao Động",
+    "question": "Thời gian thử việc tối đa đối với công việc có chức danh nghề cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên là bao lâu?",
+    "options": {
+      "A": "60 ngày.",
+      "B": "30 ngày.",
+      "C": "90 ngày.",
+      "D": "Không quy định."
+    },
+    "correct_answer": "A",
+    "explanation": "Điều 25 Bộ luật Lao động 2019 quy định thời gian thử việc tối đa đối với công việc có chức danh nghề cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên là 60 ngày; kết luận, thời gian thử việc tối đa là 60 ngày."
+  },
+  {
+    "question_number": 9,
+    "law_subject": "Luật Lao Động",
+    "question": "Trong trường hợp người lao động bị tai nạn lao động, người sử dụng lao động có trách nhiệm gì?",
+    "options": {
+      "A": "Chỉ cần chi trả chi phí điều trị ban đầu.",
+      "B": "Không có trách nhiệm gì nếu tai nạn xảy ra do lỗi của người lao động.",
+      "C": "Phải kịp thời sơ cứu, cấp cứu, thanh toán chi phí y tế và bồi thường hoặc trợ cấp theo quy định của pháp luật.",
+      "D": "Chỉ cần báo cáo cơ quan chức năng."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 38 Luật An toàn, vệ sinh lao động 2015 quy định người sử dụng lao động phải kịp thời sơ cứu, cấp cứu, thanh toán chi phí y tế và bồi thường hoặc trợ cấp theo quy định của pháp luật khi người lao động bị tai nạn lao động; kết luận, người sử dụng lao động có trách nhiệm toàn diện đối với người lao động bị tai nạn lao động."
+  },
+  {
+    "question_number": 10,
+    "law_subject": "Luật Lao Động",
+    "question": "Khi nào người sử dụng lao động phải xây dựng thang lương, bảng lương?",
+    "options": {
+      "A": "Khi có yêu cầu của cơ quan nhà nước.",
+      "B": "Khi có thỏa ước lao động tập thể.",
+      "C": "Khi sử dụng từ 10 lao động trở lên.",
+      "D": "Khi tuyển dụng lao động."
+    },
+    "correct_answer": "D",
+    "explanation": "Điều 93 Bộ luật Lao động 2019 quy định người sử dụng lao động phải xây dựng thang lương, bảng lương và định mức lao động làm cơ sở để tuyển dụng, sử dụng lao động, thỏa thuận mức lương trong hợp đồng lao động và trả lương cho người lao động; kết luận, người sử dụng lao động phải xây dựng thang lương, bảng lương khi tuyển dụng lao động."
+  },
+  {
+    "question_number": 11,
+    "law_subject": "Luật Lao Động",
+    "question": "Người sử dụng lao động có trách nhiệm gì về an toàn, vệ sinh lao động?",
+    "options": {
+      "A": "Chỉ cần cung cấp đầy đủ trang thiết bị bảo hộ cá nhân cho người lao động.",
+      "B": "Chỉ cần mua bảo hiểm tai nạn lao động cho người lao động.",
+      "C": "Phải đảm bảo nơi làm việc an toàn, vệ sinh; huấn luyện về an toàn, vệ sinh lao động; và thực hiện các biện pháp phòng ngừa tai nạn lao động, bệnh nghề nghiệp.",
+      "D": "Không có trách nhiệm gì nếu người lao động tự gây tai nạn."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 18 Luật An toàn, vệ sinh lao động 2015 quy định người sử dụng lao động phải đảm bảo nơi làm việc an toàn, vệ sinh; huấn luyện về an toàn, vệ sinh lao động; và thực hiện các biện pháp phòng ngừa tai nạn lao động, bệnh nghề nghiệp;kết luận, người sử dụng lao động có trách nhiệm đảm bảo an toàn và vệ sinh lao động toàn diện."
+  },
+  {
+    "question_number": 12,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của pháp luật hiện hành, người lao động có trách nhiệm gì trong việc thực hiện hợp đồng lao động?",
+    "options": {
+      "A": "Chỉ cần thực hiện công việc theo sự phân công của người sử dụng lao động.",
+      "B": "Chỉ cần tuân thủ nội quy lao động.",
+      "C": "Thực hiện công việc đã thỏa thuận, chấp hành kỷ luật lao động, tuân thủ nội quy lao động.",
+      "D": "Không có trách nhiệm gì nếu không đồng ý với nội quy lao động."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 5 Bộ luật Lao động 2019 quy định người lao động có nghĩa vụ thực hiện công việc đã thỏa thuận, chấp hành kỷ luật lao động, tuân thủ nội quy lao động;kết luận, người lao động có trách nhiệm toàn diện trong việc thực hiện hợp đồng lao động."
+  },
+  {
+    "question_number": 13,
+    "law_subject": "Luật Lao Động",
+    "question": "Thời hiệu yêu cầu giải quyết tranh chấp lao động cá nhân là bao lâu kể từ ngày phát hiện ra hành vi vi phạm?",
+    "options": {
+      "A": "06 tháng.",
+      "B": "01 năm.",
+      "C": "02 năm.",
+      "D": "03 năm."
+    },
+    "correct_answer": "B",
+    "explanation": "Điều 190 Bộ luật Lao động 2019 quy định thời hiệu yêu cầu hòa giải viên lao động giải quyết tranh chấp lao động cá nhân là 06 tháng kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền, lợi ích hợp pháp của mình bị vi phạm; kết luận, thời hiệu yêu cầu giải quyết tranh chấp lao động cá nhân là 6 tháng."
+  },
+  {
+    "question_number": 14,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của pháp luật, thỏa ước lao động tập thể có hiệu lực khi nào?",
+    "options": {
+      "A": "Khi được cơ quan nhà nước có thẩm quyền phê duyệt.",
+      "B": "Khi được tất cả người lao động trong doanh nghiệp đồng ý.",
+      "C": "Khi được người sử dụng lao động ký kết.",
+      "D": "Khi được gửi đến cơ quan quản lý nhà nước về lao động."
+    },
+    "correct_answer": "D",
+    "explanation": "Điều 77 Bộ luật Lao động 2019 quy định thỏa ước lao động tập thể có hiệu lực kể từ ngày được gửi đến cơ quan quản lý nhà nước về lao động; kết luận, thỏa ước lao động tập thể có hiệu lực khi được gửi đến cơ quan quản lý nhà nước về lao động."
+  },
+  {
+    "question_number": 15,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của pháp luật lao động hiện hành, người lao động có được quyền đơn phương chấm dứt hợp đồng lao động không?",
+    "options": {
+      "A": "Không, người lao động chỉ được chấm dứt hợp đồng lao động khi có sự đồng ý của người sử dụng lao động.",
+      "B": "Có, nhưng phải báo trước ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn.",
+      "C": "Có, nhưng phải có lý do chính đáng được pháp luật quy định.",
+      "D": "Không, chỉ có người sử dụng lao động mới có quyền đơn phương chấm dứt hợp đồng lao động."
+    },
+    "correct_answer": "B",
+    "explanation": "Điều 35 Bộ luật Lao động 2019 quy định người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước cho người sử dụng lao động ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn; kết luận, người lao động có quyền đơn phương chấm dứt hợp đồng lao động và phải báo trước ít nhất 45 ngày đối với hợp đồng lao động không xác định thời hạn."
+  },
+  {
+    "question_number": 16,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của Bộ luật Lao động 2019, số ngày nghỉ hằng năm có hưởng lương tối thiểu của người lao động làm đủ 12 tháng là bao nhiêu ngày?",
+    "options": {
+      "A": "8 ngày.",
+      "B": "10 ngày.",
+      "C": "12 ngày.",
+      "D": "15 ngày."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 113 Bộ luật Lao động 2019 quy định người lao động làm việc đủ 12 tháng thì được nghỉ hằng năm, hưởng nguyên lương theo hợp đồng lao động như sau: 12 ngày làm việc đối với người làm công việc trong điều kiện bình thường; kết luận, số ngày nghỉ hằng năm có hưởng lương tối thiểu là 12 ngày."
+  },
+  {
+    "question_number": 17,
+    "law_subject": "Luật Lao Động",
+    "question": "Trong trường hợp người sử dụng lao động vi phạm pháp luật lao động, người lao động có quyền khiếu nại đến cơ quan nào?",
+    "options": {
+      "A": "Chỉ có thể khởi kiện tại Tòa án.",
+      "B": "Chỉ có thể yêu cầu hòa giải tại cơ sở.",
+      "C": "Thanh tra Sở Lao động - Thương binh và Xã hội hoặc Tòa án.",
+      "D": "Liên đoàn Lao động cấp tỉnh."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 188 Bộ luật Lao động 2019 quy định người lao động có quyền khiếu nại đến người sử dụng lao động, cơ quan, tổ chức có thẩm quyền hoặc khởi kiện tại Tòa án khi quyền và lợi ích hợp pháp của mình bị xâm phạm; kết luận, người lao động có quyền khiếu nại đến Thanh tra Sở Lao động - Thương binh và Xã hội hoặc Tòa án."
+  },
+  {
+    "question_number": 18,
+    "law_subject": "Luật Lao Động",
+    "question": "Mức lương tối thiểu vùng được quy định và điều chỉnh bởi cơ quan nào?",
+    "options": {
+      "A": "Chính phủ.",
+      "B": "Bộ Lao động - Thương binh và Xã hội.",
+      "C": "Tổng Liên đoàn Lao động Việt Nam.",
+      "D": "Hội đồng tiền lương quốc gia."
+    },
+    "correct_answer": "A",
+    "explanation": "Theo Nghị định /NĐ-CP, Chính phủ quy định mức lương tối thiểu vùng và điều chỉnh theo từng thời kỳ dựa trên khuyến nghị của Hội đồng tiền lương quốc gia; kết luận, mức lương tối thiểu vùng được quy định và điều chỉnh bởi Chính phủ."
+  },
+  {
+    "question_number": 19,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của pháp luật, người lao động có quyền thành lập, gia nhập hoặc hoạt động công đoàn không?",
+    "options": {
+      "A": "Không, việc thành lập và gia nhập công đoàn phải được sự cho phép của người sử dụng lao động.",
+      "B": "Có, đây là quyền tự do của người lao động.",
+      "C": "Chỉ những người lao động có trình độ cao mới có quyền tham gia công đoàn.",
+      "D": "Chỉ có người sử dụng lao động mới có quyền thành lập công đoàn."
+    },
+    "correct_answer": "B",
+    "explanation": "Điều 170 Bộ luật Lao động 2019 quy định người lao động có quyền thành lập, gia nhập và hoạt động công đoàn; kết luận, đây là quyền tự do của người lao động."
+  },
+  {
+    "question_number": 20,
+    "law_subject": "Luật Lao Động",
+    "question": "Thời gian nghỉ thai sản tối đa của lao động nữ là bao nhiêu tháng?",
+    "options": {
+      "A": "4 tháng.",
+      "B": "5 tháng.",
+      "C": "6 tháng.",
+      "D": "7 tháng."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 139 Bộ luật Lao động 2019 quy định lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng; kết luận, thời gian nghỉ thai sản tối đa của lao động nữ là 6 tháng."
+  },
+  {
+    "question_number": 21,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của Bộ luật Lao động 2019, thời gian nào được xem là thời gian làm việc được tính để hướng chế độ trợ cấp thôi việc, trợ cấp mất việc làm?",
+    "options": {
+      "A": "Thời gian người lao động tham gia bảo hiểm thất nghiệp.",
+      "B": "Thời gian người lao động làm việc thực tế cho người sử dụng lao động trừ thời gian thử việc.",
+      "C": "Thời gian người lao động đóng bảo hiểm xã hội.",
+      "D": "Thời gian người lao động tham gia các hoạt động đoàn thể."
+    },
+    "correct_answer": "B",
+    "explanation": "Điều 46 và 47 Bộ luật Lao động 2019 quy định thời gian làm việc để tính trợ cấp thôi việc, mất việc làm là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian thử việc; kết luận, thời gian làm việc được tính để hướng chế độ trợ cấp thôi việc, trợ cấp mất việc làm là thời gian người lao động làm việc thực tế cho người sử dụng lao động trừ thời gian thử việc."
+  },
+  {
+    "question_number": 22,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo Bộ luật Lao động 2019, độ tuổi tối thiểu để người lao động được giao kết hợp đồng lao động là bao nhiêu?",
+    "options": {
+      "A": "16 tuổi.",
+      "B": "18 tuổi.",
+      "C": "15 tuổi.",
+      "D": "14 tuổi."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 143 Bộ luật Lao động 2019 quy định người từ đủ 15 tuổi trở lên có thể giao kết hợp đồng lao động, trừ một số công việc đặc thù được pháp luật quy định riêng; kết luận, độ tuổi tối thiểu để người lao động được giao kết hợp đồng lao động là 15 tuổi."
+  },
+  {
+    "question_number": 23,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của pháp luật, tổ chức nào có quyền đại diện, bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động trong quan hệ lao động?",
+    "options": {
+      "A": "Hội đồng nhân dân cấp tỉnh.",
+      "B": "Tòa án nhân dân.",
+      "C": "Công đoàn.",
+      "D": "Ủy ban nhân dân cấp huyện."
+    },
+    "correct_answer": "C",
+    "explanation": "Điều 174 Bộ luật Lao động 2019 quy định tổ chức công đoàn có quyền đại diện, bảo vệ quyền và lợi ích hợp pháp, chính đáng của người lao động trong quan hệ lao động; kết luận, công đoàn có quyền đại diện và bảo vệ người lao động."
+  },
+  {
+    "question_number": 24,
+    "law_subject": "Luật Lao Động",
+    "question": "Hành vi nào sau đây bị nghiêm cấm trong lĩnh vực lao động theo quy định của Bộ luật Lao động 2019?",
+    "options": {
+      "A": "Tuyển dụng lao động có trình độ cao.",
+      "B": "Phân biệt đối xử trong lao động vì lý do giới tính.",
+      "C": "Trả lương cao hơn mức lương tối thiểu vùng.",
+      "D": "Sử dụng lao động chưa thành niên làm công việc nhẹ."
+    },
+    "correct_answer": "B",
+    "explanation": "Điều 8 Bộ luật Lao động 2019 quy định nghiêm cấm phân biệt đối xử trong lao động vì lý do giới tính, chủng tộc, màu da, thành phần xã hội, tình trạng hôn nhân, tín ngưỡng, tôn giáo, nguồn gốc gia đình, khuyết tật hoặc vì lý do mang thai, nuôi con dưới 12 tháng tuổi; kết luận, phân biệt đối xử trong lao động vì lý do giới tính là hành vi bị nghiêm cấm."
+  },
+  {
+    "question_number": 25,
+    "law_subject": "Luật Lao Động",
+    "question": "Theo quy định của Bộ luật Lao động 2019, thời gian nghỉ giữa giờ làm việc bình thường là bao lâu?",
+    "options": {
+      "A": "Ít nhất 30 phút.",
+      "B": "Ít nhất 45 phút.",
+      "C": "Ít nhất 60 phút.",
+      "D": "Không quy định."
+    },
+    "correct_answer": "A",
+    "explanation": "Điều 109 Bộ luật Lao động 2019 quy định người lao động làm việc liên tục 06 giờ trở lên thì được nghỉ giữa giờ ít nhất 30 phút; kết luận, thời gian nghỉ giữa giờ làm việc bình thường là ít nhất 30 phút."
+  }
+]

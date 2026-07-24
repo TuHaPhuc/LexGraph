@@ -1,0 +1,44 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'fontSize': '14px'}}}%%
+flowchart TB
+    subgraph STORAGE["STORAGE ARCHITECTURE"]
+        direction TB
+        
+        subgraph NEO4J["Neo4j AuraDB"]
+            VAN_BAN["VAN_BAN_GOC"]
+            CHUONG["CHUONG"]
+            DIEU["DIEU_KHOAN"]
+            ENTITY["Entity Nodes"]
+            VAN_BAN -->|"CHUA"| CHUONG
+            CHUONG -->|"CHUA"| DIEU
+            DIEU -->|"DINH_NGHIA"| ENTITY
+            ENTITY -->|"LIEN_QUAN"| ENTITY
+        end
+        
+        subgraph CHROMA["ChromaDB Cloud"]
+            EMBED["GeminiEmbedding<br/>dim=768"]
+            COLL1["legal_vn_entities"]
+            COLL2["legal_vn_relationships"]
+        end
+        
+        subgraph INTEGRATION["IntegratedPipeline"]
+            CONFIG["Config"]
+            SUMMARIZER["LLMSummarizer"]
+            SYNC["Batch Sync"]
+        end
+        
+        subgraph CACHE["In-Memory Cache"]
+            ENTITY_CACHE["entity_cache"]
+            QUERY_CACHE["query_cache"]
+        end
+        
+        CONFIG --> SUMMARIZER
+        SUMMARIZER --> SYNC
+        SYNC --> NEO4J
+        SYNC --> CHROMA
+        NEO4J --> ENTITY_CACHE
+    end
+    
+    style NEO4J fill:#e3f2fd,stroke:#1565c0
+    style CHROMA fill:#f3e5f5,stroke:#7b1fa2
+    style INTEGRATION fill:#fff3e0,stroke:#e65100
+    style CACHE fill:#eceff1,stroke:#607d8b
